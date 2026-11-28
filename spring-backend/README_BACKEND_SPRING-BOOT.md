@@ -135,13 +135,26 @@ El esquema lo crea **Flyway** al arrancar, a partir de los archivos de
 | Migración | Contenido |
 | --- | --- |
 | **V1__nucleo.sql** | 20 tablas del núcleo |
-| **V2__complementarias.sql** | 5 tablas de apoyo |
+| **V2__complementarias.sql** | 4 tablas de apoyo: recuperación de contraseña, notificaciones, historial de bajas y movimientos |
 | **V3__catalogos.sql** | roles, estados, tipos, ubicaciones y marcas |
 | **V4__usuarios_prueba.sql** | 15 usuarios de prueba |
 | **V5__usuario_bloqueado.sql** | un usuario en estado Bloqueado |
+| **V6__inventario_demostracion.sql** | 7 equipos, 2 vínculos padre–componente y lotes de accesorios |
+| **V7__catalogos_mantenimiento.sql** | tipos y estados de mantenimiento |
+| **V8__datos_accesorios.sql** | catálogo de accesorios y sus existencias por ubicación |
+
+Las ocho juntas dejan la base lista para trabajar: estructura y datos de prueba. Es lo
+que hace que un compañero pueda clonar el repositorio y tener el sistema funcionando sin
+ejecutar una sola línea de SQL a mano.
 
 ddl-auto está en validate: Hibernate **no** modifica el esquema, solo comprueba que
 las entidades cuadran con lo que creó Flyway.
+
+> **Una migración ya aplicada no se edita.** Flyway guarda el checksum de cada archivo;
+> si cambias uno que ya corrió, la base de cualquiera que lo tenga aplicado deja de
+> arrancar con *Migration checksum mismatch*. Los cambios de esquema van siempre en una
+> migración nueva. La única excepción es durante el desarrollo, cuando se borra la base
+> entera y se vuelve a crear desde cero (ver «Empezar de cero»).
 
 ### Usuarios de prueba
 
@@ -169,3 +182,16 @@ docker compose down -v
 ```bash
 docker compose up -d postgres mailpit
 ```
+
+El `-v` es lo que importa: borra el volumen, no solo los contenedores. Al volver a
+arrancar el backend, Flyway encuentra la base vacía y aplica V1 a V8 en orden.
+
+Si trabajas contra un PostgreSQL instalado en Windows en vez del de Docker, el
+equivalente es vaciar el esquema:
+
+```powershell
+psql -h localhost -U uranusdata_user -d uranusdata -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+```
+
+Hazlo también cada vez que **edites una migración ya aplicada**: es la forma de que
+Flyway vuelva a leerlas todas sin chocar con el checksum viejo.

@@ -297,8 +297,8 @@ curl "http://localhost:8000/api/gestion/usuario/prestamos-activos/exportar" \
 | GET | **/inventario/{id}** | Detalle con padre y componentes |
 | POST | **/inventario** | Crea elemento (siempre nace Activo). Genera código si no se envía |
 | PUT | **/inventario/{id}** | Edita datos (el estado NO se edita aquí) |
-| GET | **/inventario/elementos-tipo/{tipo}** | Elementos por tipo |
-| GET | **/inventario/exportar** | Exporta CSV |
+| GET | **/inventario/{id}/candidatos** | Elementos que se pueden vincular como componentes de este |
+| GET | **/inventario/exportar/excel** | Descarga un **.xlsx** generado con Apache POI. Parámetro **tab=activos\|accesorios** y los mismos filtros del listado (**search**, **tipo**, **marca**, **ubicacion**, **estado**). Exporta todas las filas filtradas, sin paginar |
 | GET | **/inventario/{id}/historial** | Historial de mantenimientos del elemento |
 | GET | **/inventario/{id}/movimientos** | Historial de movimientos (alta, edición, traslado, vínculo, baja, restauración) |
 | POST | **/inventario/{id}/mantenimiento** | Envía a mantenimiento |

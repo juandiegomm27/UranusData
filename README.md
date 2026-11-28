@@ -21,12 +21,15 @@ organiza siempre con las mismas capas, de modo que cualquiera sepa dónde buscar
 
 ```
 com.uranusdata
-├── shared          Respuestas de la API, errores, correo, límites de peticiones
-├── auth            Login, logout y recuperación de contraseña
-├── usuarios        Perfil propio y gestión de usuarios
-├── inventario      (pendiente)
-├── mantenimiento   (pendiente)
-└── reservas        (pendiente)
+├── shared              Respuestas de la API, errores, CORS, correo, límites de peticiones
+├── auth                Login, logout y recuperación de contraseña
+├── usuarios            Perfil propio y gestión de usuarios
+├── inventario
+│   ├── equipos         Activos con serial, catálogos e historial de bajas
+│   ├── accesorios      Repuestos por cantidad y sus existencias por ubicación
+│   └── exportacion     Descarga del inventario en Excel (Apache POI)
+├── mantenimiento       (pendiente)
+└── reservas            (pendiente)
 ```
 
 Dentro de cada módulo: controller recibe la petición, service aplica las reglas,
@@ -48,7 +51,9 @@ la misma URL base y el mismo formato JSON, por lo que el frontend apenas cambia.
 | Recuperación de contraseña | ✅ migrado |
 | Perfil de usuario | ✅ migrado |
 | Gestión de usuarios | ✅ migrado |
-| Inventario, mantenimiento, reservas y dashboard | ⏳ pendientes, siguen en Laravel |
+| Inventario: equipos, accesorios, bajas y exportación a Excel | ✅ migrado |
+| Mantenimiento | ⏳ parcial: se envía a mantenimiento desde inventario, falta el módulo propio |
+| Reservas, préstamos y dashboard | ⏳ pendientes, siguen en Laravel |
 
 Laravel se conserva en el perfil **legacy** de Docker Compose. **No puede correr a la vez
 que Spring**, porque ambos usan el puerto 8000.

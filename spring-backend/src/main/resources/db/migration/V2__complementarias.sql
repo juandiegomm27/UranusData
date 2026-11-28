@@ -1,4 +1,4 @@
--- V2 · COMPLEMENTARIAS: soporte, historiales y preferencias
+-- V2 · COMPLEMENTARIAS: soporte e historiales
 
 CREATE TABLE password_reset_tokens (
     documento  VARCHAR(20) PRIMARY KEY
@@ -7,16 +7,6 @@ CREATE TABLE password_reset_tokens (
     expires_at TIMESTAMPTZ NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-
--- Ajustes del usuario
-CREATE TABLE preferencias_usuario (
-    documento            VARCHAR(20) PRIMARY KEY
-        REFERENCES usuario (documento) ON UPDATE CASCADE ON DELETE CASCADE,
-    tema_oscuro          BOOLEAN     NOT NULL DEFAULT FALSE,
-    notificaciones_email BOOLEAN     NOT NULL DEFAULT TRUE,
-    notificaciones_push  BOOLEAN     NOT NULL DEFAULT TRUE,
-    idioma               VARCHAR(5)  NOT NULL DEFAULT 'es'
 );
 
 -- Notificaciones internas
