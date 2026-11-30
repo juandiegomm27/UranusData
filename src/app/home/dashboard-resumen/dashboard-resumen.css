@@ -227,3 +227,157 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================================
+   PANEL DE INVENTARIO: estilos nuevos.
+   Pegar AL FINAL de dashboard-resumen.css (sin borrar lo anterior).
+   ============================================================ */
+
+/* Filas de dos columnas: 2/3 y 1/3 */
+.pnl-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .pnl-fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Franja de color a la izquierda de cada tarjeta */
+.pnl-acento-azul    { border-left: 4px solid #1e40af; }
+.pnl-acento-verde   { border-left: 4px solid #16a34a; }
+.pnl-acento-naranja { border-left: 4px solid #f97316; }
+.pnl-acento-gris    { border-left: 4px solid #64748b; }
+
+/* Gráfica de barras: ngx-charts necesita una altura fija */
+.pnl-grafico-barras {
+  height: 300px;
+  width: 100%;
+}
+
+/* Donut con el total en el centro */
+.pnl-donut-contenedor {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.pnl-donut {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  flex: none;
+}
+
+.pnl-donut-centro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pnl-donut-centro strong {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--texto-titulo, #0F2342);
+}
+
+.pnl-donut-centro span {
+  font-size: 12px;
+  color: var(--texto-muted, #64748B);
+}
+
+/* Leyenda del donut */
+.pnl-leyenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 140px;
+}
+
+.pnl-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.pnl-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.pnl-leyenda-nombre {
+  flex: 1;
+  color: var(--texto-titulo, #0F2342);
+}
+
+.pnl-leyenda-valor {
+  font-weight: 600;
+  color: var(--texto-muted, #64748B);
+}
+
+/* Cabecera del panel con enlace a la derecha */
+.pnl-panel-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+/* Tipo de movimiento */
+.pnl-mov {
+  font-weight: 600;
+  font-size: 13px;
+}
+.pnl-mov-azul    { color: #1e40af; }
+.pnl-mov-verde   { color: #16a34a; }
+.pnl-mov-naranja { color: #c2410c; }
+.pnl-mov-rojo    { color: #dc2626; }
+
+/* Accesorios con stock bajo */
+.pnl-nota {
+  margin: 2px 0 12px;
+  font-size: 12.5px;
+  color: var(--texto-muted, #64748B);
+}
+
+.pnl-lista-stock {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pnl-lista-stock li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borde-suave, #E2E6EC);
+}
+
+.pnl-lista-stock li:last-child {
+  border-bottom: none;
+}
+
+.pnl-cantidad {
+  font-weight: 700;
+  font-size: 13px;
+  color: #c2410c;
+  white-space: nowrap;
+}

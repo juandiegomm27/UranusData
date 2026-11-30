@@ -11,9 +11,9 @@ public interface EquipoRepository extends JpaRepository<Equipo, Integer> {
     /**
      * Trae todos los equipos con sus catálogos y su padre ya cargados.
      *
-     * El @EntityGraph es lo que evita el problema de las N+1 consultas: sin
-     * él, pintar una tabla de 200 filas con marca, tipo, ubicación, estado y
-     * padre lanzaría más de mil consultas sueltas. Con él, una sola.
+     * El @EntityGraph es lo que evita el problema de las N+1 consultas,
+     * el dice: trae todo eso en una sola consulta y no trayendo una consulta por equipo y otra
+     * por cada relacion de cada equipo
      */
     @EntityGraph(attributePaths = {"tipo", "marca", "estado", "ubicacion", "padre"})
     List<Equipo> findAllByOrderByCodElementoAsc();
