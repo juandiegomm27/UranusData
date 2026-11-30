@@ -76,7 +76,7 @@ export class CrearUsuario implements OnInit {
       next: (response: any) => {
         this.cargando = false;
         if (response.success) {
-          this.mostrarMensaje('Usuario creado exitosamente. Estado: Inactivo.', 'success');
+          this.mostrarMensaje('Usuario creado. Queda en estado Inactivo.', 'success');
           this.cdr.detectChanges(); 
           setTimeout(() => {
             this.cerrar.emit();

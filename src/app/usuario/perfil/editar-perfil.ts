@@ -124,7 +124,7 @@ export class EditarPerfil implements OnInit {
         
         if (response.success) {
           if (requiereReinicioSesion) {
-            window.alert('Credenciales actualizadas exitosamente. Redirigiendo al login...');
+            window.alert('Contraseña actualizada. Vuelve a iniciar sesión.');
             // La sesión vive en sessionStorage, no en localStorage.
             this.authService.cerrarSesionLocal();
             this.router.navigate(['/login']);

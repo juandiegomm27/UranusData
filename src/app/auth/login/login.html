@@ -69,7 +69,7 @@
             [disabled]="cargando()"
           >
           @if (loginForm.get('documento')?.invalid && loginForm.get('documento')?.touched) {
-            <small class="error-msg">El documento es obligatorio (mínimo 10 caracteres).</small>
+            <small class="error-msg">Escribe tu número de documento (10 dígitos).</small>
           }
         </div>
 

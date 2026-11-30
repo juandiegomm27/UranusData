@@ -44,7 +44,7 @@ export class BajaAccesorioModalComponent {
       motivo: this.motivo.trim()
     }).subscribe({
       next: (res: any) => {
-        this.mensaje = res?.mensaje || 'Unidades dadas de baja exitosamente';
+        this.mensaje = res?.mensaje || 'Unidades dadas de baja';
         this.tipoMensaje = 'success';
         this.procesando = false;
         this.cdr.detectChanges();

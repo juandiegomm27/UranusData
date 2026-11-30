@@ -170,7 +170,7 @@ export class ListaMantenimientoComponent extends PaginationHelper implements OnI
     this.inventarioService.enviarMantenimiento(Number(this.nuevoMant.id_elemento), payload).subscribe({
       next: (res: any) => {
         if (res.success !== false) {
-          this.mensajeModal = 'Reporte creado exitosamente.';
+          this.mensajeModal = 'Reporte creado.';
           this.tipoMensajeModal = 'success';
           setTimeout(() => {
             this.cerrarCrear();

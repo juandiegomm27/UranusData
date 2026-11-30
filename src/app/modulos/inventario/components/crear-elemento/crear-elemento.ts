@@ -137,7 +137,7 @@ export class CrearElementoComponent implements OnInit {
       this.inventarioService.crearElemento(datos).subscribe({
         next: (response: any) => {
           if (response.success !== false) {
-            this.mensaje = 'Elemento creado exitosamente';
+            this.mensaje = 'Elemento creado';
             this.tipoMensaje = 'success';
             this.guardado.emit();
             setTimeout(() => { this.cerrarModal(); }, 1500);
@@ -170,8 +170,8 @@ export class CrearElementoComponent implements OnInit {
         next: (response: any) => {
           if (response.success !== false) {
             this.mensaje = this.accesorioSeleccionado
-              ? `Stock añadido exitosamente (+${this.cantidad_total} unidades)`
-              : 'Accesorio creado exitosamente';
+              ? `Stock añadido (+${this.cantidad_total} unidades)`
+              : 'Accesorio creado';
             this.tipoMensaje = 'success';
             this.guardado.emit();
             setTimeout(() => { this.cerrarModal(); }, 1500);

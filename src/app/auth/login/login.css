@@ -495,3 +495,24 @@ body.dark-mode .spinner {
     align-items: flex-start;
   }
 }
+/*
+  Dark mode: los tres iconos de bienvenida. En claro se tiñen con los
+  colores fuertes del tema claro, que sobre los recuadros oscuros se
+  pierden: el azul daba 1.05:1 (un bloque liso) y el verde 2.73:1.
+  Aquí se usan los tonos claros del tema oscuro (--color-primario,
+  --color-verde y --color-naranja de body.dark-mode).
+*/
+:host-context(body.dark-mode) .auth-feature-img,
+body.dark-mode .auth-feature-img {
+  filter: brightness(0) invert(56%) sepia(63%) saturate(856%) hue-rotate(174deg) brightness(77%);
+}
+
+:host-context(body.dark-mode) .auth-feature-icon--green .auth-feature-img,
+body.dark-mode .auth-feature-icon--green .auth-feature-img {
+  filter: brightness(0) invert(71%) sepia(23%) saturate(1097%) hue-rotate(92deg) brightness(85%);
+}
+
+:host-context(body.dark-mode) .auth-feature-icon--orange .auth-feature-img,
+body.dark-mode .auth-feature-icon--orange .auth-feature-img {
+  filter: brightness(0) invert(70%) sepia(46%) saturate(2370%) hue-rotate(353deg) brightness(96%);
+}

@@ -70,7 +70,7 @@ export class DetalleMantenimientoComponent {
     ).subscribe({
       next: (response: any) => {
         if (response.success !== false) {
-          this.mensaje = `Mantenimiento actualizado exitosamente.`;
+          this.mensaje = `Mantenimiento actualizado.`;
           this.tipoMensaje = 'success';
           this.completando = false;
           

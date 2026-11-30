@@ -62,7 +62,7 @@ export class LoginComponent implements OnInit {
     const password = this.loginForm.get('password')?.value;
 
     if (!documento || documento.length !== 10) {
-      this.error.set('El documento debe tener exactamente 10 caracteres');
+      this.error.set('El documento debe tener 10 dígitos');
       return;
     }
 

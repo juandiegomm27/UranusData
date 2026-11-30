@@ -66,7 +66,7 @@ export class MantenimientoModalComponent implements OnInit {
     this.inventarioService.enviarMantenimiento(this.elemento.id_elemento, datos).subscribe({
       next: (response: any) => {
         if (response.success !== false) {
-          this.mensaje = 'Elemento enviado a mantenimiento exitosamente';
+          this.mensaje = 'Elemento enviado a mantenimiento';
           this.tipoMensaje = 'success';
           this.enviado.emit(); 
           

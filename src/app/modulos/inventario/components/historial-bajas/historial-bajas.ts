@@ -62,7 +62,7 @@ export class HistorialBajasComponent extends PaginationHelper implements OnChang
 
     this.inventarioService.restaurarBaja(baja.id_baja).subscribe({
       next: (res: any) => {
-        this.mensajeModal = res.mensaje || 'Elemento restaurado exitosamente';
+        this.mensajeModal = res.mensaje || 'Elemento restaurado';
         this.tipoMensajeModal = 'success';
 
         // Si era el único registro de la última página, retrocede una página

@@ -34,7 +34,7 @@ export class BajaActivoModalComponent {
     this.procesando = true;
     this.inventarioService.darDeBajaElemento(this.elemento.id_elemento, { motivo: this.motivo.trim() }).subscribe({
       next: (res: any) => {
-        this.mensaje = res?.mensaje || 'Elemento dado de baja exitosamente';
+        this.mensaje = res?.mensaje || 'Elemento dado de baja';
         this.tipoMensaje = 'success';
         this.procesando = false;
         this.cdr.detectChanges();

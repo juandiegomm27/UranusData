@@ -72,7 +72,7 @@ export class DetalleUsuario {
 
         this.usuario.cod_estado_usuario = this.estadoSeleccionado;
         this.editando = false;
-        alert('Estado actualizado exitosamente');
+        alert('Estado actualizado');
         
       },
       error: (error: any) => {

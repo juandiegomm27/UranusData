@@ -153,7 +153,7 @@ export class DetalleElementoComponent implements OnInit {
       this.inventarioService.actualizarElemento(this.elemento.id_elemento, datos).subscribe({
         next: (response: any) => {
           if (response.success !== false) {
-            this.finalizarGuardado('Elemento actualizado exitosamente');
+            this.finalizarGuardado('Elemento actualizado');
           }
         },
         error: (err: any) => {
@@ -183,7 +183,7 @@ export class DetalleElementoComponent implements OnInit {
       this.inventarioService.actualizarAccesorio(this.elemento.id_accesorio, datosAccesorio).subscribe({
         next: (response: any) => {
           if (response.success !== false) {
-            this.finalizarGuardado('Accesorio actualizado exitosamente');
+            this.finalizarGuardado('Accesorio actualizado');
           }
         },
         error: (err: any) => {
