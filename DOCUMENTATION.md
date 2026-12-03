@@ -445,8 +445,9 @@ Authorization: Bearer {token_guardado}
 
 ## 🔧 Requisitos del Sistema
 
-- PHP 8.2+
-- Laravel 12
-- MySQL 8.0+
-- Composer 2.0+
+- JDK 25
+- Spring Boot 4.1.2
+- PostgreSQL 17
+- Maven (el repositorio incluye el wrapper, no hace falta instalarlo)
+- Node.js LTS y Angular 22, para el frontend
 

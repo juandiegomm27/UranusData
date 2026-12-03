@@ -168,11 +168,11 @@ Dentro de pgAdmin, el servidor se registra con host **postgres**, puerto **5432*
 ## Si algo falla
 
 **Web server failed to start. Port 8000 was already in use** — hay otro backend
-encendido. Puede ser Laravel, el contenedor **spring-backend**, o una ejecución anterior
-que no murió:
+encendido. Puede ser el contenedor **spring-backend** o una ejecución anterior que no
+murió:
 
 ```bash
-docker compose stop spring-backend backend
+docker compose stop spring-backend
 ```
 
 En Windows, para encontrar y matar el proceso que ocupa el puerto:
@@ -259,4 +259,3 @@ prueba.
 - 🐳 [Este mismo backend con Docker](./instalacion_docker.md)
 - 📘 [README del backend Spring Boot](./README_BACKEND_SPRING-BOOT.md) — arquitectura, módulos y usuarios de prueba
 - 📖 [Documentación de la API REST](../DOCUMENTATION.md)
-- 🐘 [Backend heredado de Laravel](../laravel-backend/README_BACKEND_LARAVEL.md)

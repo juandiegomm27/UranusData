@@ -17,16 +17,6 @@ docker compose up -d postgres mailpit spring-backend frontend
 ```
 
 
-### No puede correr a la vez que Laravel
-
-Los dos backends publican el **puerto 8000**. Si el contenedor de Laravel está
-encendido, Docker fallará con un error de puerto ocupado:
-
-```bash
-docker compose --profile legacy stop backend mysql
-```
-
-
 ---
 
 ## Instalación paso a paso
@@ -156,10 +146,11 @@ docker compose down -v
 
 ## Si algo falla
 
-**«port is already allocated» en el 8000** — el backend de Laravel está encendido:
+**«port is already allocated» en el 8000** — ya hay algo publicando ese puerto, casi
+siempre una ejecución anterior del backend que no se detuvo:
 
 ```bash
-docker compose --profile legacy stop backend mysql
+docker compose stop spring-backend
 ```
 
 **failed to set up container networking: network ... not found** — Docker Desktop se
@@ -216,4 +207,3 @@ docker compose up -d --build postgres mailpit spring-backend frontend
 - ☕ [Ejecutar y depurar sin Docker](./depuracion_local.md)
 - 📘 [README del backend Spring Boot](./README_BACKEND_SPRING-BOOT.md) — arquitectura, módulos y usuarios de prueba
 - 📖 [Documentación de la API REST](../DOCUMENTATION.md)
-- 🐘 [Backend heredado de Laravel con Docker](../laravel-backend/instalacion_docker.md)

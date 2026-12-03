@@ -15,35 +15,26 @@ El sistema son dos piezas: una aplicación web y una API.
 - **Backend:** Spring Boot 4 sobre Java 25, con PostgreSQL 17. Expone una API REST y
   concentra la lógica de negocio.
 
-El backend es un **monolito modular**: una sola aplicación que se despliega entera, pero
-dividida por dentro en módulos con fronteras claras. Cada módulo agrupa todo lo suyo y se
-organiza siempre con las mismas capas, de modo que cualquiera sepa dónde buscar.
+El backend es un **monolito modular**: una sola aplicación que se despliega entera,
+dividida por dentro en módulos con fronteras claras.
 
 ```
 com.uranusdata
 ├── shared              Respuestas de la API, errores, CORS, correo, límites de peticiones
 ├── auth                Login, logout y recuperación de contraseña
 ├── usuarios            Perfil propio y gestión de usuarios
-├── inventario
-│   ├── equipos         Activos con serial, catálogos e historial de bajas
-│   ├── accesorios      Repuestos por cantidad y sus existencias por ubicación
-│   └── exportacion     Descarga del inventario en Excel (Apache POI)
-├── mantenimiento       (pendiente)
-└── reservas            (pendiente)
+└── inventario
+    ├── equipos         Activos con serial, catálogos e historial de bajas
+    ├── accesorios      Repuestos por cantidad y sus existencias por ubicación
+    └── exportacion     Descarga del inventario en Excel (Apache POI)
 ```
 
-Dentro de cada módulo: controller recibe la petición, service aplica las reglas,
-repository habla con la base, domain son las entidades y dto lo que entra y sale
-en JSON.
-
-La seguridad usa JWT firmado con HS256. El token se valida contra la base de datos en
-cada petición, así que desactivar o bloquear a alguien tiene efecto inmediato y no cuando
-caduque su sesión.
 
 ### Migración en curso
 
-El backend original en Laravel se está sustituyendo por el de Spring Boot. Ambos exponen
-la misma URL base y el mismo formato JSON, por lo que el frontend apenas cambia.
+El backend original en Laravel ya se eliminó del repositorio: Spring Boot es el único
+backend. Conserva la misma URL base y los mismos nombres de campo en el JSON, así que el
+frontend no tuvo que cambiar.
 
 | Módulo | Estado |
 | --- | --- |
@@ -53,10 +44,8 @@ la misma URL base y el mismo formato JSON, por lo que el frontend apenas cambia.
 | Gestión de usuarios | ✅ migrado |
 | Inventario: equipos, accesorios, bajas y exportación a Excel | ✅ migrado |
 | Mantenimiento | ⏳ parcial: se envía a mantenimiento desde inventario, falta el módulo propio |
-| Reservas, préstamos y dashboard | ⏳ pendientes, siguen en Laravel |
+| Reservas, préstamos y dashboard | ⏳ pendientes de migrar |
 
-Laravel se conserva en el perfil **legacy** de Docker Compose. **No puede correr a la vez
-que Spring**, porque ambos usan el puerto 8000.
 
 ---
 
@@ -118,57 +107,19 @@ npm start
 | **npm run start:frontend** | solo Angular, en el 4200 |
 | **npm run start:backend** | solo Spring Boot, en el 8000 |
 | **npm run start:db** | PostgreSQL y Mailpit en Docker |
-| **npm run start:laravel** | Angular + Laravel, el stack heredado |
-| **npm run start:backend:laravel** | solo Laravel, en el 8000 |
 
-Los dos backends usan el 8000, así que **npm start** y **npm run start:laravel** no
-pueden correr a la vez.
 
 ---
 
-## 📂 Cómo está organizado el repositorio
 
-Cada tecnología tiene su carpeta, y cada carpeta lleva dentro sus propias guías de
-instalación y depuración.
-
-```
-UranusData/
-├── src/  public/  angular.json  package.json   Angular 22 (la raíz es el frontend)
-├── README.md                                   este archivo
-├── DOCUMENTATION.md                            contrato de la API REST
-├── docker-compose.yml                          los tres stacks y sus bases de datos
-│
-├── spring-backend/                             Spring Boot 4 + PostgreSQL 17  ← actual
-│   ├── README_BACKEND_SPRING-BOOT.md
-│   ├── instalacion_docker.md
-│   └── depuracion_local.md
-│
-└── laravel-backend/                            Laravel 12 + MySQL 8  ← heredado
-    ├── README_BACKEND_LARAVEL.md
-    ├── instalacion_docker.md
-    └── instalacion_xampp.md
-```
-
-### Guías completas
+## Guías completas
 
 | Guía | |
 | --- | --- |
 | [Spring Boot con Docker](./spring-backend/instalacion_docker.md) | levantar el sistema actual en contenedores |
 | [Spring Boot sin Docker](./spring-backend/depuracion_local.md) | compilar, ejecutar y depurar en tu máquina |
 | [README del backend Spring Boot](./spring-backend/README_BACKEND_SPRING-BOOT.md) | arquitectura, módulos, base de datos y usuarios de prueba |
-| [Laravel con Docker](./laravel-backend/instalacion_docker.md) | levantar el backend heredado en contenedores |
-| [Laravel con XAMPP](./laravel-backend/instalacion_xampp.md) | instalar y depurar el heredado sin Docker |
 | [Documentación de la API REST](./DOCUMENTATION.md) | endpoints, formatos de respuesta y códigos de estado |
-
-### Los dos comandos de Docker
-
-Los dos backends publican el puerto 8000, así que **no pueden correr a la vez**.
-
-```bash
-docker compose up -d postgres mailpit spring-backend frontend
-
-docker compose --profile legacy up -d mysql backend frontend
-```
 
 ---
 
@@ -194,22 +145,8 @@ La lista completa, con los usuarios en estado inactivo y bloqueado que sirven pa
 esos caminos, está en
 [spring-backend/README_BACKEND_SPRING-BOOT.md](./spring-backend/README_BACKEND_SPRING-BOOT.md).
 
-## 📧 Características
 
-- ✅ Autenticación con JWT y contraseñas cifradas con BCrypt
-- ✅ Bloqueo por intentos fallidos y límite de peticiones por IP
-- ✅ Recuperación de contraseña por correo con enlace de un solo uso
-- ✅ Notificaciones por correo
-- ✅ Modo claro/oscuro
-- ✅ Edición de perfil con validación en cliente y servidor
 
-## 🔐 Seguridad
-
-- Contraseñas cifradas con BCrypt (coste 12)
-- Tokens JWT HS256 revocables, validados contra la base en cada petición
-- El token de recuperación se guarda solo como hash SHA-256
-- Autorización por rol en el servidor, además de los guards del frontend
-- CORS restringido a los orígenes configurados
 
 ## 👥 Autores
 

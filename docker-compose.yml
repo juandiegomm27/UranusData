@@ -61,7 +61,6 @@ services:
     volumes:
       - ./:/app
       - /app/node_modules
-      - /app/laravel-backend
       - /app/spring-backend
     ports:
       - "4200:4200"
@@ -84,49 +83,8 @@ services:
     networks:
       - uranusdata
 
-  # 4. LEGACY 
-  backend:
-    build:
-      context: ./laravel-backend
-    container_name: uranusdata-backend
-    profiles: ["legacy"]
-    volumes:
-      - ./laravel-backend:/app
-      - backend_vendor:/app/vendor
-    ports:
-      - "8000:8000"
-    environment:
-      - DB_HOST=mysql
-      - DB_DATABASE=uranusdata
-      - DB_USERNAME=uranusdata_user
-      - DB_PASSWORD=uranusdata_password
-      - PHP_CLI_SERVER_WORKERS=4
-    depends_on:
-      - mysql
-    networks:
-      - uranusdata
-
-  mysql:
-    image: mysql:8.0
-    container_name: uranusdata-mysql
-    profiles: ["legacy"]
-    command: --skip-name-resolve
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: uranusdata
-      MYSQL_USER: uranusdata_user
-      MYSQL_PASSWORD: uranusdata_password
-    ports:
-      - "3306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-    networks:
-      - uranusdata
-
 volumes:
   postgres_data:
-  mysql_data:
-  backend_vendor:
 
 networks:
   uranusdata:

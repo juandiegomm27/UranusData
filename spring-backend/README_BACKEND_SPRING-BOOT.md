@@ -2,9 +2,10 @@
 
 # UranusData · Backend Spring Boot
 
-API REST de UranusData. Sustituye al backend Laravel conservando la misma URL base
-(http://localhost:8000/api) y los mismos nombres de campo en el JSON, para que el
-frontend Angular no tenga que cambiar.
+API REST de UranusData y único backend del proyecto. Sustituyó al backend de Laravel, que
+ya se eliminó del repositorio, conservando la misma URL base (http://localhost:8000/api) y
+los mismos nombres de campo en el JSON, para que el frontend Angular no tuviera que cambiar.
+Esa es la razón de que algunos campos tengan nombres poco habituales.
 
 ## Guías de esta carpeta
 

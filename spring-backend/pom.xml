@@ -158,6 +158,16 @@
 			<artifactId>testcontainers-postgresql</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!--
+			Testcontainers 2.0.5 usa org.apache.commons.lang3.BooleanUtils al elegir
+			cómo hablar con Docker, pero no lo declara como dependencia. Sin esto,
+			todas las pruebas mueren con NoClassDefFoundError antes de arrancar.
+		-->
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
