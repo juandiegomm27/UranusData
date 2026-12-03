@@ -1,129 +1,164 @@
 <div class="resumen-container">
-   <div class="resumen-header">
-     <div>
-       <p class="resumen-eyebrow">Observatorio de activos</p>
-       <h1 class="resumen-titulo">Inicio</h1>
-     </div>
-     <button class="btn-primary" [routerLink]="['/modulos/inventario']">
-       Ir al inventario
-     </button>
-   </div>
-   <!-- MÉTRICAS -->
-   <div class="resumen-metricas">
-     <div class="resumen-tarjeta">
-       <span class="resumen-label">Elementos</span>
-       <span class="resumen-valor">{{ totalElementos() }}</span>
-       <span class="resumen-nota">Catálogo completo</span>
-     </div>
-     <div class="resumen-tarjeta">
-       <span class="resumen-label">Activos</span>
-       <span class="resumen-valor">{{ totalActivos() }}</span>
-       <span class="resumen-nota">Disponibles en sala</span>
-     </div>
-     <div class="resumen-tarjeta">
-       <span class="resumen-label">En préstamo</span>
-       <span class="resumen-valor">{{ totalEnPrestamo() }}</span>
-       <span class="resumen-nota">Fuera de inventario</span>
-     </div>
-     <div class="resumen-tarjeta">
-       <span class="resumen-label">Solicitudes abiertas</span>
-       <span class="resumen-valor">{{ totalSolicitudesAbiertas() }}</span>
-       <span class="resumen-nota">Pendientes de entrega</span>
-     </div>
-   </div>
-   <!-- ACCESOS RÁPIDOS SEGÚN ROL -->
-   @if (accesosRapidos().length > 0) {
-     <div class="resumen-accesos">
-       @for (acceso of accesosRapidos(); track acceso.ruta) {
-         <button class="accion-card" [routerLink]="[acceso.ruta]">
-           <img [src]="acceso.icono" alt="" class="accion-icono">
-           <div class="accion-texto">
-             <span class="accion-titulo">{{ acceso.titulo }}</span>
-             <span class="accion-subtitulo">{{ acceso.subtitulo }}</span>
-           </div>
-         </button>
-       }
-     </div>
-   }
 
-   <!-- GRÁFICO + PRÉSTAMOS RECIENTES -->
-   <div class="resumen-fila">
-     <div class="resumen-panel">
-       <h3 class="resumen-panel-titulo">Distribución por tipo</h3>
-       @if (cargandoInventario()) {
-         <p class="cargando">Cargando...</p>
-       } @else if (distribucionTipo().length > 0) {
-         <ngx-charts-pie-chart
-           [results]="distribucionTipo()"
-           [scheme]="colorScheme"
-           [doughnut]="true"
-           [labels]="false"
-           [legend]="true"
-           [legendPosition]="posicionLeyenda"
-           [view]="vistaGrafico">
-         </ngx-charts-pie-chart>
-       } @else {
-         <p class="sin-datos">Sin datos de inventario</p>
-       }
-     </div>
-     <div class="resumen-panel">
-       <h3 class="resumen-panel-titulo">Préstamos recientes</h3>
-       @if (cargandoPrestamos()) {
-         <p class="cargando">Cargando...</p>
-       } @else if (prestamosRecientes().length > 0) {
-         <div class="resumen-lista">
-           @for (p of prestamosRecientes(); track p.id_reserva) {
-             <div class="resumen-lista-item">
-               <div>
-                 <p class="resumen-lista-titulo">{{ p.elemento }}</p>
-                 <p class="resumen-lista-subtitulo">{{ p.nombre }} • {{ p.fecha_inicio | date: 'yyyy-MM-dd' }}</p>
-               </div>
-               <span class="estado-badge" [ngClass]="obtenerClaseEstadoPrestamo(p.cod_estado_prestamo)">
-                 {{ obtenerNombreEstadoPrestamo(p.cod_estado_prestamo) }}
-               </span>
-             </div>
-           }
-         </div>
-         <a [routerLink]="['/prestamos/activos']" class="resumen-ver-todos">Ver todos los préstamos</a>
-       } @else {
-         <p class="sin-datos">No hay préstamos recientes</p>
-       }
-     </div>
-   </div>
-   <!-- TABLA INVENTARIO -->
-   <div class="resumen-panel resumen-panel-ancho">
-     <h3 class="resumen-panel-titulo">Estado del inventario</h3>
-     @if (cargandoInventario()) {
-       <p class="cargando">Cargando...</p>
-     } @else if (inventarioTabla().length > 0) {
-       <div class="modulo-tabla-wrapper">
-         <table class="modulo-tabla">
-           <thead>
-             <tr>
-               <th>Elemento</th>
-               <th>Tipo</th>
-               <th>Ubicación</th>
-               <th>Estado</th>
-             </tr>
-           </thead>
-           <tbody>
-             @for (item of inventarioTabla(); track item.id_elemento) {
-               <tr>
-                 <td>{{ item.nombre_elemento }}</td>
-                 <td>{{ obtenerNombreTipoItem(item) }}</td>
-                 <td>{{ obtenerNombreUbicacionItem(item) }}</td>
-                 <td>
-                   <span class="estado-badge" [ngClass]="obtenerClaseEstadoElemento(obtenerNombreEstadoItem(item))">
-                     {{ obtenerNombreEstadoItem(item) }}
-                   </span>
-                 </td>
-               </tr>
-             }
-           </tbody>
-         </table>
-       </div>
-     } @else {
-       <p class="sin-datos">No hay elementos en inventario</p>
-     }
-   </div>
+  <!-- ENCABEZADO -->
+  <div class="resumen-header">
+    <div>
+      <h1 class="resumen-titulo">Panel de inventario</h1>
+      <p class="resumen-eyebrow">UranusData / Panel</p>
+    </div>
+    <button class="btn-primary" [routerLink]="['/modulos/inventario']">Ir al inventario</button>
+  </div>
+
+  @if (hayError()) {
+    <p class="sin-datos">No se pudo cargar el panel. Revisa que el backend esté encendido.</p>
+  }
+
+  <!-- TARJETAS -->
+  <div class="resumen-metricas">
+    <div class="resumen-tarjeta pnl-acento-azul">
+      <span class="resumen-label">Total de equipos</span>
+      <span class="resumen-valor">{{ totalElementos() }}</span>
+    </div>
+    <div class="resumen-tarjeta pnl-acento-verde">
+      <span class="resumen-label">Activos</span>
+      <span class="resumen-valor">{{ totalActivos() }}</span>
+    </div>
+    <div class="resumen-tarjeta pnl-acento-naranja">
+      <span class="resumen-label">En mantenimiento</span>
+      <span class="resumen-valor">{{ totalMantenimiento() }}</span>
+    </div>
+    <div class="resumen-tarjeta pnl-acento-gris">
+      <span class="resumen-label">Accesorios</span>
+      <span class="resumen-valor">{{ totalAccesorios() }}</span>
+    </div>
+  </div>
+
+  <!-- GRÁFICAS -->
+  <div class="pnl-fila">
+    <div class="resumen-panel">
+      <h3 class="resumen-panel-titulo">Movimientos de inventario</h3>
+      @if (cargando()) {
+        <p class="cargando">Cargando...</p>
+      } @else if (hayMovimientos()) {
+        <div class="pnl-grafico-barras">
+          <ngx-charts-bar-vertical-2d
+            [results]="movimientosMensuales()"
+            [scheme]="esquemaMovimientos"
+            [xAxis]="true"
+            [yAxis]="true"
+            [legend]="true"
+            [legendPosition]="posicionLeyenda"
+            [showGridLines]="true"
+            [yAxisTickFormatting]="soloEnteros"
+            [barPadding]="4"
+            [groupPadding]="14">
+          </ngx-charts-bar-vertical-2d>
+        </div>
+      } @else {
+        <p class="sin-datos">Aún no hay altas ni bajas registradas este año</p>
+      }
+    </div>
+
+    <div class="resumen-panel">
+      <h3 class="resumen-panel-titulo">Estado de equipos</h3>
+      @if (cargando()) {
+        <p class="cargando">Cargando...</p>
+      } @else if (totalElementos() > 0) {
+        <div class="pnl-donut-contenedor">
+          <div class="pnl-donut">
+            <ngx-charts-pie-chart
+              [view]="[170, 170]"
+              [results]="distribucionEstado()"
+              [scheme]="esquemaEstados"
+              [doughnut]="true"
+              [arcWidth]="0.3"
+              [labels]="false"
+              [legend]="false">
+            </ngx-charts-pie-chart>
+            <div class="pnl-donut-centro">
+              <strong>{{ totalElementos() }}</strong>
+              <span>equipos</span>
+            </div>
+          </div>
+          <ul class="pnl-leyenda">
+            @for (estado of distribucionEstado(); track estado.name; let i = $index) {
+              <li>
+                <span class="pnl-punto" [style.background]="coloresEstado[i]"></span>
+                <span class="pnl-leyenda-nombre">{{ estado.name }}</span>
+                <span class="pnl-leyenda-valor">{{ porcentaje(estado.value) }}%</span>
+              </li>
+            }
+          </ul>
+        </div>
+      } @else {
+        <p class="sin-datos">Sin equipos registrados</p>
+      }
+    </div>
+  </div>
+
+  <!-- MOVIMIENTOS Y STOCK BAJO -->
+  <div class="pnl-fila">
+    <div class="resumen-panel">
+      <div class="pnl-panel-cabecera">
+        <h3 class="resumen-panel-titulo">Últimos movimientos</h3>
+        <a [routerLink]="['/modulos/inventario']" class="resumen-ver-todos">Ver inventario</a>
+      </div>
+      @if (cargando()) {
+        <p class="cargando">Cargando...</p>
+      } @else if (ultimosMovimientos().length > 0) {
+        <div class="modulo-tabla-wrapper">
+          <table class="modulo-tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Equipo</th>
+                <th>Movimiento</th>
+                <th>Detalle</th>
+                <th>Usuario</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (m of ultimosMovimientos(); track m.id_movimiento) {
+                <tr>
+                  <td>{{ m.fecha | date: 'dd/MM/yyyy' }}</td>
+                  <td>
+                    <strong>{{ m.cod_elemento || '—' }}</strong><br>
+                    <small>{{ m.nombre_elemento }}</small>
+                  </td>
+                  <td><span class="pnl-mov" [ngClass]="claseMovimiento(m.tipo)">{{ etiquetaMovimiento(m.tipo) }}</span></td>
+                  <td>{{ m.descripcion }}</td>
+                  <td>{{ m.usuario || '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="sin-datos">Todavía no hay movimientos registrados</p>
+      }
+    </div>
+
+    <div class="resumen-panel">
+      <h3 class="resumen-panel-titulo">Accesorios con stock bajo</h3>
+      <p class="pnl-nota">Ubicaciones con 5 unidades o menos</p>
+      @if (cargando()) {
+        <p class="cargando">Cargando...</p>
+      } @else if (accesoriosBajos().length > 0) {
+        <ul class="pnl-lista-stock">
+          @for (a of accesoriosBajos(); track $index) {
+            <li>
+              <div>
+                <p class="resumen-lista-titulo">{{ a.nombre }}</p>
+                <p class="resumen-lista-subtitulo">{{ a.ubicacion }}</p>
+              </div>
+              <span class="pnl-cantidad">{{ a.cantidad }} und.</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="sin-datos">Ningún accesorio con stock bajo</p>
+      }
+    </div>
+  </div>
+
 </div>

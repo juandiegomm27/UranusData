@@ -32,7 +32,7 @@ public class Equipo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_elemento")
     private Integer idElemento;
-
+    /**como se llaman las columnas en la tabla*/
     @Column(name = "cod_elemento", unique = true)
     private String codElemento;
 
@@ -47,7 +47,9 @@ public class Equipo {
 
     @Column(name = "descripcion")
     private String descripcion;
-
+    /**Un equipo pertenece a una categoría, esa categoría se carga 
+     * automáticamente cuando consultamos el equipo y es obligatorio 
+     * que el equipo tenga una categoría asignada.*/
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "cod_tipo_elemento")
     private TipoElemento tipo;
@@ -72,7 +74,8 @@ public class Equipo {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_elemento_padre")
     private Equipo padre;
-
+    /**protected Equipo() es un constructor vacío que JPA exige 
+     * para crear objetos al leer la base de datos */
     protected Equipo() {
     }
 
@@ -89,7 +92,9 @@ public class Equipo {
         this.estado = estado;
         this.ubicacion = ubicacion;
     }
-
+    /** Los datos no se cambian de cualquier manera: se cambian con métodos de nombre claro
+     * A eso se le llama encapsulamiento. 
+     */
     public Integer getIdElemento() {
         return idElemento;
     }
@@ -133,7 +138,7 @@ public class Equipo {
     public Equipo getPadre() {
         return padre;
     }
-
+    /**responde a si tiene padre */
     public boolean esComponente() {
         return padre != null;
     }
