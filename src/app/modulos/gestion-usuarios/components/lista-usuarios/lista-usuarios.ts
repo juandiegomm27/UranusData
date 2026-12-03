@@ -191,7 +191,7 @@ export class ListaUsuarios extends PaginationHelper implements OnInit {
       }))
       .then((response: any) => {
         if (response.status === 'success') {
-          alert('Usuario bloqueado exitosamente');
+          alert('Usuario bloqueado');
           this.cargarDatos(); 
         }
       })

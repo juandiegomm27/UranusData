@@ -264,3 +264,12 @@
     grid-column: span 1;
   }
 }
+/*
+  Dark mode: .accion-icono es un <img> teñido por filtro. En claro queda
+  azul oscuro (#03426B); sobre la tarjeta oscura daba 1.39:1, así que aquí
+  se tiñe con el azul del tema oscuro (--color-primario, #2B8AC4).
+*/
+:host-context(body.dark-mode) .accion-icono,
+body.dark-mode .accion-icono {
+  filter: brightness(0) invert(56%) sepia(63%) saturate(856%) hue-rotate(174deg) brightness(77%);
+}

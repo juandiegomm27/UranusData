@@ -30,7 +30,7 @@ export class ContactoInternoComponent {
 
     this.enviando = true;
     this.tipoMensaje = 'success';
-    this.mensaje = 'Enviando mensaje al servidor, por favor espera unos segundos...';
+    this.mensaje = 'Enviando tu mensaje...';
     this.cdr.detectChanges(); 
 
     this.contactoService.enviarMensaje({

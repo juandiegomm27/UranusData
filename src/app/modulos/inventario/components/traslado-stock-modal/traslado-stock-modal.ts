@@ -46,7 +46,7 @@ export class TrasladoStockModalComponent {
       cantidad: this.cantidad
     }).subscribe({
       next: (res: any) => {
-        this.mensaje = res?.mensaje || 'Stock trasladado exitosamente';
+        this.mensaje = res?.mensaje || 'Stock trasladado';
         this.tipoMensaje = 'success';
         this.procesando = false;
         this.cdr.detectChanges();

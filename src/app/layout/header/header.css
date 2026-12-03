@@ -222,3 +222,18 @@
     padding: 0 10px;
   }
 }
+/*
+  Dark mode: los iconos son <img>, así que no heredan color y hay que
+  volver a teñirlos. Sin esto el hamburguesa queda azul marino (#113863)
+  sobre la cabecera oscura: 1.23:1 de contraste, prácticamente invisible.
+*/
+:host-context(body.dark-mode) .hamburger-icon,
+body.dark-mode .hamburger-icon {
+  filter: brightness(0) invert(0.85);
+}
+
+/* Mismo rojo que --color-rojo en oscuro (#F87171), el del texto del botón */
+:host-context(body.dark-mode) .btn-salir-icon,
+body.dark-mode .btn-salir-icon {
+  filter: brightness(0) invert(60%) sepia(33%) saturate(1247%) hue-rotate(312deg) brightness(97%);
+}

@@ -35,7 +35,7 @@
           [class.input-error]="perfilForm.get('documento')?.invalid && perfilForm.get('documento')?.touched"
         >
         @if (perfilForm.get('documento')?.invalid && perfilForm.get('documento')?.touched) {
-          <small class="error-msg">Documento es requerido (solo números)</small>
+          <small class="error-msg">El documento es obligatorio y solo admite números</small>
         }
       </div>
 
