@@ -1,73 +1,629 @@
-<main class="auth-split">
+<div class="ud" id="inicio">
 
-  <!-- Panel izquierdo: marca (igual que login) -->
-  <section class="auth-brand">
-    <div class="auth-brand-inner">
-      <img src="logo-largo-color.svg" alt="UranusData" class="auth-brand-logo">
-
-      <p class="auth-brand-tagline">
-        Gestión, control y mantenimiento del inventario en un solo lugar.
-      </p>
-
-      <ul class="auth-features">
-        <li class="auth-feature">
-          <span class="auth-feature-icon auth-feature-icon--blue">
-            <img src="icons/inventario.svg" alt="" class="auth-feature-img">
-          </span>
-          <span>Equipos con serial y sus componentes</span>
-        </li>
-        <li class="auth-feature">
-          <span class="auth-feature-icon auth-feature-icon--green">
-            <img src="icons/prestamos.svg" alt="" class="auth-feature-img">
-          </span>
-          <span>Accesorios y repuestos por ubicación</span>
-        </li>
-        <li class="auth-feature">
-          <span class="auth-feature-icon auth-feature-icon--orange">
-            <img src="icons/mantenimiento.svg" alt="" class="auth-feature-img">
-          </span>
-          <span>Movimientos, mantenimientos y bajas</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Panel derecho: bienvenida + CTA -->
-  <section class="auth-form-panel">
-    <div class="auth-form-card inicio-panel-card">
-      <div class="auth-form-logo">
-        <img src="logo-nada.svg" alt="UranusData" class="auth-form-logo-img">
-      </div>
-
-      <h1 class="auth-title">¡Bienvenido a UranusData!</h1>
-      <p class="auth-subtitle">
-        Sistema de gestión de inventario tecnológico de la Institución Educativa Santa Isabel de Hungría.
-      </p>
-
-      <div class="inicio-bullets">
-        <div class="inicio-bullet">
-          <strong>Inventario</strong>
-          <span>Ubicación, estado y disponibilidad de equipos.</span>
-        </div>
-        <div class="inicio-bullet">
-          <strong>Mantenimiento</strong>
-          <span>Preventivo y correctivo en un solo flujo.</span>
-        </div>
-        <div class="inicio-bullet">
-          <strong>Préstamos</strong>
-          <span>Registro y seguimiento para uso pedagógico.</span>
-        </div>
-      </div>
-
-      <button type="button" class="btn-submit" [routerLink]="['/login']">
-        Ingresar al sistema
+  <header class="cabecera">
+    <div class="cabecera-caja">
+      <button type="button" class="hamburguesa" (click)="alternarMenu()" aria-label="Abrir menú" aria-controls="menu-secciones" [attr.aria-expanded]="menuAbierto()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
       </button>
 
-      <div class="auth-footer-links">
-        <p class="auth-help">
-          © 2026 UranusData · Acceso exclusivo para personal autorizado.
+      <a href="#inicio" (click)="irASeccion($event, 'inicio')" class="marca" aria-label="UranusData, ir al inicio">
+        <img src="logo-blanco-largo.svg" alt="UranusData">
+      </a>
+
+      <a routerLink="/login" class="btn verde btn-cabecera">Probar software</a>
+    </div>
+
+    <nav id="menu-secciones" class="menu" [class.abierto]="menuAbierto()" aria-label="Secciones de la página">
+      <a href="#modulos" (click)="irASeccion($event, 'modulos')">Módulos</a>
+      <a href="#prestamos" (click)="irASeccion($event, 'prestamos')">Préstamos</a>
+      <a href="#roles" (click)="irASeccion($event, 'roles')">Roles</a>
+      <a href="#seguridad" (click)="irASeccion($event, 'seguridad')">Seguridad</a>
+      <a href="#adquirir" (click)="irASeccion($event, 'adquirir')">Adquirir</a>
+      <a href="#preguntas" (click)="irASeccion($event, 'preguntas')">Preguntas</a>
+      <a href="#equipo" (click)="irASeccion($event, 'equipo')">Equipo</a>
+      <a href="#contacto" (click)="irASeccion($event, 'contacto')">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Portada -->
+  <section class="portada">
+    <div class="dos portada-caja">
+      <div class="portada-texto">
+        <div class="antetitulo">INVENTARIO, PRÉSTAMOS Y MANTENIMIENTO</div>
+        <h1>
+          Dale a tu organización el control de sus <span class="resalte">equipos y préstamos</span>
+        </h1>
+        <p class="portada-bajada">
+          Para empresas y colegios: sabe qué equipos tienes, quién los tiene prestados, cuándo deben volver y en qué estado están.
         </p>
+        <div class="botonera">
+          <a routerLink="/login" class="btn verde">Solicitar demostración</a>
+          <a href="#modulos" (click)="irASeccion($event, 'modulos')" class="btn linea">
+            Conocer los módulos
+          </a>
+        </div>
+        <div class="portada-nota">¿Ya eres cliente? 
+          <a routerLink="/login" class="enlace-claro">
+            Ingresa a tu cuenta
+          </a>
+        </div>
+      </div>
+
+      <div class="portada-marco">
+        <div class="tarjeta tarjeta-plana compacta">
+          <div class="fila-cabecera">
+            <img src="logo-largo-color.svg" alt="" class="logo-tarjeta">
+            <span class="b a">Préstamos activos</span>
+          </div>
+          <div class="fila">
+            <span>
+              <strong>PROY-002 · Proyector Sony VPL</strong>
+              <span class="chica">Marta Díaz · devuelve el 02/01</span>
+            </span><span class="b a">Prestado</span>
+          </div>
+          <div class="fila">
+            <span><strong>IMP-004 · Impresora Epson</strong>
+              <span class="chica">Pedro Salas · pidió extensión</span>
+            </span><span class="b n">Por aprobar</span>
+          </div>
+          <div class="fila">
+            <span><strong>MON-014 · Monitor LG 22"</strong>
+              <span class="chica">Recoger antes del 16/12</span>
+            </span><span class="b v">Aprobado</span>
+          </div>
+          <div class="fila">
+            <span><strong>MON-002 · Monitor Dell 24"</strong>
+              <span class="chica">Correctivo: no enciende</span>
+            </span><span class="b n">Mantenimiento</span>
+          </div>
+          <span class="chica">Vista ilustrativa con datos de ejemplo.</span>
+        </div>
       </div>
     </div>
   </section>
-</main>
+
+  <!-- Ventajas -->
+  <section aria-label="Ventajas" class="blanco ventajas">
+    <div class="rejilla ventajas-caja">
+      <div>
+        <strong>Préstamos con fechas</strong>
+        <span class="chica">Quién tiene cada equipo y cuándo vuelve.</span>
+      </div>
+      <div>
+        <strong>Desde el navegador</strong>
+        <span class="chica">Entra sin instalar programas en cada
+          computador.</span>
+      </div>
+      <div>
+        <strong>Tres roles</strong>
+        <span class="chica">Gerente, Técnico y Colaborador.</span>
+      </div>
+      <div>
+        <strong>Historial completo</strong>
+        <span class="chica">Cada equipo guarda lo que le ha pasado y puedes
+          pasarlo a Excel.</span>
+      </div>
+      <div>
+        <strong>Acceso protegido</strong>
+        <span class="chica">Contraseñas protegidas y bloqueo si alguien intenta
+          adivinarlas.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Préstamos -->
+  <section id="prestamos" class="sec">
+    <div class="caja">
+      <div class="centro">
+        <span class="b n">Módulo en desarrollo</span>
+        <h2>Préstamos y reservas: sabe quién tiene cada equipo</h2>
+        <p>El corazón de la plataforma. Desde la solicitud hasta la devolución, cada paso queda registrado.</p>
+      </div>
+
+      <div class="rejilla rejilla-pasos">
+        <div class="tarjeta"><span class="paso">
+          1
+        </span><strong>Reserva</strong>
+        <span>El Colaborador elige equipos yaccesorios. Tiene 15 días para recogerlos.</span>
+      </div>
+
+        <div class="tarjeta"><span class="paso">
+          2
+        </span><strong>Aprobación</strong>
+        <span>El Gerente o el Técnico aprueba o rechaza, indicando el motivo.</span>
+      </div>
+
+        <div class="tarjeta"><span class="paso">
+          3
+        </span><strong>Entrega</strong>
+        <span>Se anota el número de serie, quién retira y por qué se autoriza.</span>
+      </div>
+
+        <div class="tarjeta"><span class="paso">
+          4
+        </span><strong>Seguimiento</strong>
+        <span>Plazo de 30 días, con extensión de hasta 30 más sujeta a aprobación.</span>
+      </div>
+
+        <div class="tarjeta"><span class="paso">
+          5
+        </span><strong>Devolución</strong>
+        <span>Fecha, estado y observaciones de cada elemento recibido.</span>
+      </div>
+      </div>
+
+      <div class="dos estirado">
+        <div class="tarjeta">
+          <h3>Todo lo que controla</h3>
+          <ul class="lista-separada">
+            <li><strong>Sin cruces:</strong> valida la disponibilidad por rango de fechas.</li>
+            <li><strong>Límite por persona:</strong> máximo de reservas activas a la vez.</li>
+            <li><strong>Cancelación automática</strong> si no se recoge a los 15 días.</li>
+            <li><strong>Cancelación manual</strong> por parte del Colaborador.</li>
+            <li><strong>Calendario y avisos</strong> de aprobación, rechazo y entrega.</li>
+            <li><strong>Equipo dañado:</strong> crea el reporte de mantenimiento.</li>
+            <li><strong>Equipo perdido:</strong> ofrece darlo de baja.</li>
+            <li><strong>Historial</strong> de préstamos por equipo y por persona.</li>
+          </ul>
+        </div>
+
+        <div class="panel-azul">
+          <div class="tarjeta tarjeta-plana">
+            <strong>Calendario de reservas · diciembre 2026</strong>
+            <div class="calendario" role="img" aria-label="Calendario de ejemplo con días reservados, aprobados y la fecha límite">
+
+              <strong>L</strong><strong>M</strong><strong>M</strong><strong>J</strong><strong>V</strong><strong>S</strong><strong>D</strong>
+              <span></span><span class="dia">1</span><span class="dia">2</span><span class="dia azul">3</span><span
+                class="dia azul">4</span><span class="dia">5</span><span class="dia">6</span>
+              <span class="dia">7</span><span class="dia">8</span><span class="dia verde">9</span><span
+                class="dia verde">10</span><span class="dia verde">11</span><span class="dia">12</span><span
+                class="dia">13</span>
+              <span class="dia">14</span><span class="dia">15</span><span class="dia naranja">16</span><span
+                class="dia">17</span><span class="dia">18</span><span class="dia">19</span><span class="dia">20</span>
+            </div>
+            <div class="etiquetas"><span class="b a">Prestado</span><span class="b v">Aprobado</span><span
+                class="b n">Fecha límite</span></div>
+          </div>
+          <a routerLink="/login" class="btn blanca">Ver los préstamos en la demostración</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Módulos -->
+  <section id="modulos" class="sec blanco">
+    <div class="caja">
+      <div class="centro">
+        <h2>Todos los módulos y sus funciones</h2>
+        <p>Con <strong>UranusData</strong>, tu organización tiene el control de cada equipo.</p>
+      </div>
+      <div class="rejilla rejilla-anchas">
+        <div class="tarjeta">
+          <h3>Panel</h3>
+          <ul>
+            <li>Total de equipos, activos y en mantenimiento</li>
+            <li>Altas y bajas por mes y estado de equipos</li>
+            <li>Últimos movimientos, incluidos préstamos</li>
+            <li>Accesorios que se están agotando</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Equipos</h3>
+          <ul>
+            <li>Ficha con código, número de serie, marca, tipo y ubicación</li>
+            <li>Partes relacionadas con un equipo principal</li>
+            <li>Búsqueda por tipo, marca, ubicación y estado</li>
+            <li>Descarga en Excel</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Accesorios y repuestos</h3>
+          <ul>
+            <li>Control por cantidad en cada ubicación</li>
+            <li>Ingreso de más unidades</li>
+            <li>Traslados entre ubicaciones</li>
+            <li>Baja de unidades</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Préstamos y reservas</h3><span class="b n alineado">En desarrollo</span>
+          <ul>
+            <li>Solicitudes, entregas y devoluciones</li>
+            <li>Extensiones y calendario</li>
+            <li>Historial por equipo y persona</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Mantenimiento</h3>
+          <ul>
+            <li>Preventivo, correctivo, actualización y revisión técnica</li>
+            <li>Estados pendiente, en proceso y finalizado</li>
+            <li>Observación de cierre</li>
+            <li>El seguimiento completo sigue en desarrollo</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Bajas</h3>
+          <ul>
+            <li>Cada baja pide un motivo</li>
+            <li>Historial de equipos y unidades</li>
+            <li>Restauración cuando haga falta</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Catálogos</h3>
+          <ul>
+            <li>Marcas, tipos y ubicaciones</li>
+            <li>Nombres sin repetir</li>
+            <li>Lo que está en uso no se elimina</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Usuarios y perfil</h3>
+          <ul>
+            <li>Registro y edición de usuarios</li>
+            <li>Activar, desactivar o bloquear cuentas</li>
+            <li>Mi información y cambio de contraseña</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <h3>Avisos y soporte</h3>
+          <ul>
+            <li>Bandeja de notificaciones</li>
+            <li>Ajustes de alertas y apariencia</li>
+            <li>Reportes de soporte al equipo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inventario y movimientos -->
+  <section class="sec">
+    <div class="caja caja-amplia">
+      <div class="dos">
+        <div class="tarjeta espaciada">
+          <div class="fila-cabecera">
+            <span>
+              <strong>PORT-001 · Laptop Lenovo ThinkPad</strong>
+              <span class="chica">Número de serie LNV-8821 · Almacén Central</span>
+            </span>
+            <span class="b v">Activo</span>
+          </div>
+
+          <div class="componente">
+            <strong>CARG-001 · Cargador Lenovo 65W</strong>
+            <span class="chica">Componente de PORT-001</span>
+          </div>
+
+          <div class="componente">
+            <strong>MOU-001 · Mouse inalámbrico Logitech</strong>
+            <span class="chica">Componente de PORT-001</span>
+          </div>
+
+          <div class="aviso-pocas">
+            <span>Cable HDMI 2 m · Oficina 3</span>
+            <span>Quedan pocas</span>
+          </div>
+
+        </div>
+        <div class="bloque-texto">
+          <h3>Saber qué hay y dónde está</h3>
+          <p>Registra cada equipo con su número de serie, relaciona sus partes y controla los accesorios por cantidad en cada ubicación.</p>
+          <a routerLink="/login" class="btn verde">Recorrer la plataforma</a>
+        </div>
+      </div>
+
+      <div class="dos invertido">
+        <div class="bloque-texto">
+          <h3>Seguir cada movimiento</h3>
+          <p>Altas, vínculos, traslados, préstamos y mantenimientos quedan en el historial con la persona que hizo el cambio.</p>
+        </div>
+        
+        <div class="tarjeta compacta">
+          <strong class="titulo-tarjeta">Últimos movimientos</strong>
+          <div class="fila">
+            <span>
+              <strong>PROY-002</strong>
+              <span class="chica">Prestado a Marta Díaz</span>
+            </span>
+            <span class="b a">Prestado</span>
+          </div>
+
+          <div class="fila">
+            <span>
+              <strong>PORT-001</strong>
+              <span class="chica">Se vinculó CARG-001</span>
+            </span>
+            <span class="b v">Vínculo</span>
+          </div>
+
+          <div class="fila">
+            <span>
+              <strong>MON-002</strong>
+              <span class="chica">Correctivo: no enciende</span>
+            </span>
+            <span class="b n">Mantenimiento</span>
+          </div>
+
+          <div class="fila">
+            <span>
+              <strong>IMP-001</strong>
+              <span class="chica">Oficina 2 → Almacén Central</span>
+            </span>
+            <span class="b g">Traslado</span>
+          </div>
+
+          <div class="fila">
+            <span>
+              <strong>COMP-003</strong>
+              <span class="chica">Registro del equipo</span>
+            </span>
+            <span class="b v">Alta</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles -->
+  <section id="roles" class="sec blanco">
+    <div class="caja">
+      <div class="centro">
+        <h2>Cada persona ve lo que necesita</h2>
+        <p>Sirve igual en una empresa o en un colegio. El Gerente asigna cada rol.</p>
+      </div>
+      <div class="rejilla rejilla-medias">
+        <div class="tarjeta"><span class="b a alineado">Gerente</span>
+          <h3>Administra toda la plataforma</h3>
+          <ul>
+            <li>Todo lo que hace el Técnico</li>
+            <li>Registra y edita usuarios</li>
+            <li>Activa, desactiva o bloquea cuentas</li>
+          </ul>
+        </div>
+        <div class="tarjeta"><span class="b v alineado">Técnico</span>
+          <h3>Mantiene el inventario al día</h3>
+          <ul>
+            <li>Equipos, accesorios y catálogos</li>
+            <li>Aprueba, entrega y recibe préstamos</li>
+            <li>Envíos a mantenimiento y bajas</li>
+          </ul>
+        </div>
+        <div class="tarjeta"><span class="b g alineado">Colaborador</span>
+          <h3>Consulta y reserva</h3>
+          <ul>
+            <li>Consulta equipos y accesorios</li>
+            <li>Reserva y sigue sus préstamos</li>
+            <li>Edita solo su propio perfil</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adquirir -->
+  <section id="adquirir" class="sec">
+    <div class="caja">
+      <div class="franja-oscura">
+        <div class="franja-texto">
+          <h2>Vendemos el software</h2>
+          <p>
+            Desarrollamos y vendemos UranusData a empresas, colegios y cualquier organización que necesite controlar
+            sus equipos y préstamos. Reemplaza las hojas de cálculo y los formatos en papel por una plataforma que usas
+            tú, con tu gente.
+          </p>
+        </div>
+        <a routerLink="/login" class="btn blanca">Solicitar demostración</a>
+      </div>
+      <div class="rejilla">
+        <div class="tarjeta">
+          <span class="paso">1</span>
+          <strong>Prueba la demostración</strong>
+          <span>Recorre la plataforma y sus módulos antes de decidir.</span>
+        </div>
+
+        <div class="tarjeta">
+          <span class="paso">2</span>
+          <strong>Adquiérelo</strong>
+          <span>Cuéntanos qué equipos manejas y quiénes lo usarán.</span>
+        </div>
+
+        <div class="tarjeta">
+          <span class="paso">3</span>
+          <strong>Empieza a usarlo</strong>
+          <span>Tu equipo de trabajo entra desde el navegador.</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Seguridad -->
+  <section id="seguridad" class="sec blanco">
+    <div class="caja">
+      <div class="centro">
+        <h2>Compromiso con la seguridad de la información</h2>
+        <p>Así cuidamos tus datos.</p>
+      </div>
+
+      <div class="rejilla rejilla-estrechas">
+        <div class="tarjeta">
+          <strong>Contraseñas protegidas</strong>
+          <span>Nadie puede leerlas, ni siquiera nosotros.</span>
+        </div>
+
+        <div class="tarjeta">
+          <strong>Permisos por rol</strong>
+          <span>Cada persona solo puede hacer lo que su rol permite.</span>
+        </div>
+
+        <div class="tarjeta">
+          <strong>Bloqueo temporal</strong>
+          <span>Tras 5 intentos fallidos la cuenta se bloquea durante 15 minutos.</span>
+        </div>
+
+        <div class="tarjeta">
+          <strong>Recuperación segura</strong>
+          <span>El enlace para cambiar la contraseña sirve una sola vez y vence en una hora.</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section id="preguntas" class="sec">
+    <div class="caja">
+      <div class="centro">
+        <h2>Explora las preguntas frecuentes</h2>
+      </div>
+      <div class="preguntas">
+        <div class="columna-preguntas">
+          <details>
+            <summary>¿Qué es UranusData?<span class="flecha" aria-hidden="true">▾</span></summary>
+            <p>Un software web para controlar equipos, préstamos y mantenimiento en empresas, colegios y otras organizaciones.</p>
+          </details>
+
+          <details>
+            <summary>¿Ustedes venden el software?<span class="flecha" aria-hidden="true">▾</span></summary>
+            <p>Sí. Lo desarrollamos y lo vendemos a quien lo necesite.</p>
+          </details>
+
+          <details>
+            <summary>¿Quién puede ingresar?<span class="flecha" aria-hidden="true">▾</span></summary>
+            <p>Solo las personas que autorices, con el rol de Gerente, Técnico o Colaborador.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué hago si olvidé mi contraseña?<span class="flecha" aria-hidden="true">▾</span></summary>
+            <p>En el inicio de sesión elige «¿Olvidaste tu contraseña?» y sigue los pasos.</p>
+          </details>
+        </div>
+        <div class="columna-preguntas">
+          <details>
+            <summary>¿Cómo se pide un préstamo?<span class="flecha" aria-hidden="true">▾</span></summary>
+            <p>El Colaborador crea una reserva, el Gerente o el Técnico la aprueba y se registra la entrega.</p>
+          </details>
+
+          <details>
+            <summary>¿Ya está disponible el módulo de préstamos?<span class="flecha" aria-hidden="true">▾</span>
+            </summary>
+            <p>Todavía está en desarrollo. La demostración muestra cómo funcionará.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué hago si un equipo necesita mantenimiento?<span class="flecha" aria-hidden="true">▾</span>
+            </summary>
+            <p>El Técnico o el Gerente lo envía a mantenimiento desde el inventario.</p>
+          </details>
+
+          <details>
+            <summary>¿Se puede recuperar un equipo dado de baja?<span class="flecha" aria-hidden="true">▾</span>
+            </summary>
+            <p>Sí. El historial de bajas permite restaurarlo.</p>
+          </details>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipo -->
+  <section id="equipo" class="sec blanco">
+    <div class="caja">
+      <div class="centro">
+        <h2>
+          <a href="https://github.com/juandiegomm27" class="enlace-titulo" target="_blank" rel="noopener">
+            Quiénes construimos UranusData</a></h2>
+        <p>Somos un equipo de personas independientes que desarrolla y vende este software. Toca una persona para ver su perfil de GitHub.</p>
+      </div>
+
+      <div class="rejilla rejilla-estrechas">
+        <a class="tarjeta persona" href="https://github.com/Dxvidbernxl0o0" target="_blank" rel="noopener">
+          <span class="paso" aria-hidden="true">JB</span>
+          <strong>Juan David Bernal</strong>
+          <span class="chica">Scrum Master</span>
+          <span class="ver-github">Ver GitHub →</span>
+        </a>
+
+        <a class="tarjeta persona" href="https://github.com/juandiegomm27" target="_blank" rel="noopener">
+          <span class="paso" aria-hidden="true">JM</span>
+          <strong>Juan Diego Medina</strong>
+          <span class="chica">Product Owner</span>
+          <span class="ver-github">Ver GitHub →</span>
+        </a>
+        <a class="tarjeta persona" href="https://github.com/camiloaguirre0410-10" target="_blank" rel="noopener">
+          <span class="paso" aria-hidden="true">JA</span>
+          <strong>Juan Camilo Aguirre</strong>
+          <span class="chica">Programador</span>
+          <span class="ver-github">Ver GitHub →</span>
+        </a>
+        <a class="tarjeta persona" href="https://github.com/sofiaavilamar-wq" target="_blank" rel="noopener">
+          <span class="paso" aria-hidden="true">LA</span>
+            <strong>Laura Sofia Avila</strong>
+            <span class="chica">Programadora</span>
+            <span class="ver-github">Ver GitHub →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="sec">
+    <div class="caja">
+      <div class="dos estirado contacto">
+        <div class="bloque-contacto">
+          <h2 class="h2-chico">Adquiere UranusData</h2>
+          <p>Prueba la plataforma y llévala a tu organización.</p>
+          <a routerLink="/login" class="btn verde">Probar software</a>
+        </div>
+
+        <div class="tarjeta bloque-contacto-claro">
+          <h2 class="h2-chico">Contáctanos</h2>
+          <p>Conoce a quienes construimos UranusData y mira el proyecto.</p>
+          <a href="https://github.com/juandiegomm27" class="btn verde" target="_blank" rel="noopener">Contactar al equipo</a>
+          <a href="https://github.com/juandiegomm27/UranusData.git" class="enlace-fuerte" target="_blank" rel="noopener">Ver el proyecto en GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="caja">
+      <div class="rejilla rejilla-pie">
+        <div class="pie-marca">
+          <img src="logo-blanco-largo.svg" alt="UranusData">
+          <span class="lema">GESTIÓN • CONTROL • MANTENIMIENTO</span>
+        </div>
+
+        <div class="pie-columna">
+          <span class="pie-titulo">Plataforma</span>
+          <a href="#modulos" (click)="irASeccion($event, 'modulos')">Módulos</a>
+          <a href="#prestamos" (click)="irASeccion($event, 'prestamos')">Préstamos y reservas</a>
+          <a href="#roles" (click)="irASeccion($event, 'roles')">Roles</a>
+        </div>
+
+        <div class="pie-columna">
+          <span class="pie-titulo">Empresa</span>
+          <a href="#adquirir" (click)="irASeccion($event, 'adquirir')">Adquirir</a>
+          <a href="#equipo" (click)="irASeccion($event, 'equipo')">Quiénes somos</a>
+          <a href="#seguridad" (click)="irASeccion($event, 'seguridad')">Seguridad</a>
+        </div>
+
+        <div class="pie-columna">
+          <span class="pie-titulo">Ayuda</span>
+          <a href="#contacto" (click)="irASeccion($event, 'contacto')">Contacto</a>
+          <a href="https://github.com/juandiegomm27/UranusData.git" target="_blank" rel="noopener">Proyecto en GitHub</a>
+          <a routerLink="/login">Probar software</a>
+        </div>
+        
+      </div>
+      <div class="pie-legal">© 2026 UranusData</div>
+    </div>
+  </footer>
+
+</div>

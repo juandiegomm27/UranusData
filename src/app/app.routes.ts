@@ -32,8 +32,10 @@ export const routes: Routes = [
   },
 
   { 
-    path: 'contactanos', 
-    loadComponent: () => import('./soporte/contactanos/contactanos').then(m => m.Contactanos) 
+    // Contáctanos e Info ya viven dentro de la página de inicio.
+    path: 'contactanos',
+    redirectTo: '',
+    pathMatch: 'full'
   },
 
 { 
@@ -96,8 +98,9 @@ export const routes: Routes = [
   },
 
   { 
-    path: 'info', 
-    loadComponent: () => import('./layout/inicio/inicio').then(m => m.Inicio) 
+    path: 'info',
+    redirectTo: '',
+    pathMatch: 'full'
   },
 
   { 

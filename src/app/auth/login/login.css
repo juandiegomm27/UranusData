@@ -465,9 +465,33 @@ body.dark-mode .spinner {
 }
 
 /* Responsive: apila en móvil */
+/* Volver a la página de inicio, arriba del formulario. */
+.btn-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--borde-input, #D0DCE7);
+  border-radius: var(--radio-md, 10px);
+  color: var(--color-primario, #024F82);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-volver:hover {
+  background: var(--color-primario-suave, #E6F0F7);
+}
+
 @media (max-width: 900px) {
   .auth-split {
     grid-template-columns: 1fr;
+  }
+
+  /* Apilado, primero el formulario: a lo que se viene es a entrar. */
+  .auth-form-panel {
+    order: -1;
   }
 
   .auth-brand {
