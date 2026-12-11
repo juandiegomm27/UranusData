@@ -1,7 +1,8 @@
 import { Component, Input, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { EstadoCalculadoReserva, Reserva, ReservaService } from '../../services/reserva.service';
+import { EstadoCalculadoReserva, Reserva } from '../../models/reserva.models';
+import { ReservaService } from '../../services/reserva.service';
 
 type Pestana = EstadoCalculadoReserva | 'todas';
 

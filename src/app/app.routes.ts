@@ -141,7 +141,7 @@ export const routes: Routes = [
   },
   {
     path: 'reserva/disponibilidad',
-    loadComponent: () => import('./modulos/reserva/pages/catalogo-disponible-page').then(m => m.CatalogoDisponiblePageComponent),
+    loadComponent: () => import('./modulos/reserva/pages/catalogo-disponible/catalogo-disponible-page').then(m => m.CatalogoDisponiblePageComponent),
     canActivate: [authGuard, rolesGuard],
     data: { rolPermitidos: ['Docente'] }
   },
@@ -153,7 +153,7 @@ export const routes: Routes = [
   },
   {
     path: 'reservas/gestion',
-    loadComponent: () => import('./modulos/reserva/pages/gestion-reservas-page').then(m => m.GestionReservasPageComponent),
+    loadComponent: () => import('./modulos/reserva/pages/gestion-reservas/gestion-reservas-page').then(m => m.GestionReservasPageComponent),
     canActivate: [authGuard, rolesGuard],
     data: { rolPermitidos: ['Tecnico', 'Gerente'] }
   },

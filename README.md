@@ -23,11 +23,21 @@ com.uranusdata
 ├── shared              Respuestas de la API, errores, CORS, correo, límites de peticiones
 ├── auth                Login, logout y recuperación de contraseña
 ├── usuarios            Perfil propio y gestión de usuarios
+├── reservas            Solicitudes, catálogo y préstamos
+│   ├── api              Contrato de consulta para otros módulos
+│   ├── controller       Endpoints agrupados por caso de uso
+│   ├── service          Reglas y coordinación de operaciones
+│   ├── repository       Consultas y escrituras SQL
+│   └── dto              Datos de entrada de la API
 └── inventario
     ├── equipos         Activos con serial, catálogos e historial de bajas
     ├── accesorios      Repuestos por cantidad y sus existencias por ubicación
     └── exportacion     Descarga del inventario en Excel (Apache POI)
 ```
+
+Inventario consume los movimientos de préstamo por el contrato público de `reservas.api`;
+no necesita conocer las consultas internas del módulo de reservas. En Angular, la reserva
+está organizada por `models`, `services`, `components` y páginas separadas por pantalla.
 
 
 ### Migración en curso

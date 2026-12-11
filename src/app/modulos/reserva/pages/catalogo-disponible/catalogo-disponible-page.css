@@ -1,4 +1,4 @@
-@import '../../styles/modules-layout.css';
+@import '../../../styles/modules-layout.css';
 
 .catalogo-header {
   display: flex;
@@ -7,23 +7,14 @@
   gap: 20px;
   margin-bottom: 18px;
 }
-
-.catalogo-header h2 {
-  margin: 0 0 6px;
-}
-
-.catalogo-header p {
-  margin: 0;
-  color: var(--texto-muted);
-}
-
+.catalogo-header h2 { margin: 0 0 6px; }
+.catalogo-header p { margin: 0; color: var(--texto-muted); }
 .catalogo-card {
   padding: 20px;
   border: 1px solid var(--borde-suave);
   border-radius: 14px;
   background: var(--bg-tarjeta);
 }
-
 .btn-nueva-reserva {
   flex: 0 0 auto;
   padding: 11px 16px;
@@ -33,10 +24,6 @@
   font-weight: 600;
   text-decoration: none;
 }
-
 @media (max-width: 700px) {
-  .catalogo-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+  .catalogo-header { align-items: flex-start; flex-direction: column; }
 }

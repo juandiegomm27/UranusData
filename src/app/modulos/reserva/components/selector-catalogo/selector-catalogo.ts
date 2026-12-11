@@ -2,12 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output, inject, signal } from '
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
-import {
-  AccesorioDisponible,
-  DetalleReservaPayload,
-  ElementoDisponible,
-  ReservaService
-} from '../../services/reserva.service';
+import { AccesorioDisponible, DetalleReservaPayload, ElementoDisponible } from '../../models/reserva.models';
+import { ReservaService } from '../../services/reserva.service';
 
 interface TipoElemento {
   cod_tipo_elemento: number;
