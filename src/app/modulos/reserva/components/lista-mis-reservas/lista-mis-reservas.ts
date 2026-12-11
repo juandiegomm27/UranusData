@@ -16,6 +16,7 @@ export class ListaMisReservasComponent implements OnInit {
   private reservaService = inject(ReservaService);
 
   @Input() modoEdicion = false;
+  @Input() modoGestion = false;
 
   // Signals: esta app corre sin zone.js, así que el estado que se llena
   // desde respuestas HTTP (asíncronas) debe ser un signal para que la
@@ -37,7 +38,8 @@ export class ListaMisReservasComponent implements OnInit {
 
   cargarReservas(): void {
     this.cargando.set(true);
-    this.reservaService.obtenerMisReservas().subscribe({
+    const peticion = this.modoGestion ? this.reservaService.obtenerReservasGestion() : this.reservaService.obtenerMisReservas();
+    peticion.subscribe({
       next: (res) => {
         this.reservas.set(res.data || []);
         this.cargando.set(false);
@@ -71,7 +73,8 @@ export class ListaMisReservasComponent implements OnInit {
 
   etiquetaEstado(reserva: Reserva): string {
     const etiquetas: Record<EstadoCalculadoReserva, string> = {
-      activa: 'Activa',
+      activa: 'Pendiente',
+      aprobada: 'Aprobada',
       no_recogida: 'No recogida',
       en_prestamo: 'En préstamo',
       rechazada: 'Rechazada'
@@ -82,6 +85,7 @@ export class ListaMisReservasComponent implements OnInit {
   claseEstado(reserva: Reserva): string {
     const clases: Record<EstadoCalculadoReserva, string> = {
       activa: 'estado-activo',
+      aprobada: 'estado-aprobada',
       no_recogida: 'estado-pendiente',
       en_prestamo: 'estado-aprobada',
       rechazada: 'estado-rechazada'
@@ -90,7 +94,7 @@ export class ListaMisReservasComponent implements OnInit {
   }
 
   puedeEditar(reserva: Reserva): boolean {
-    return reserva.estado_calculado === 'activa' || reserva.estado_calculado === 'no_recogida';
+    return reserva.estado_calculado === 'activa';
   }
 
   abrirEdicion(reserva: Reserva): void {
@@ -132,6 +136,16 @@ export class ListaMisReservasComponent implements OnInit {
     this.reservaService.cancelarReserva(reserva.id_Reserva).subscribe({
       next: () => this.cargarReservas(),
       error: (err) => alert(err.error?.mensaje || 'No se pudo cancelar la reserva.')
+    });
+  }
+
+  revisarReserva(reserva: Reserva, num_estado: 2 | 3): void {
+    const accion = num_estado === 2 ? 'aprobar' : 'rechazar';
+    if (!confirm(`¿Deseas ${accion} la reserva #${reserva.id_Reserva}?`)) return;
+    this.guardandoEdicion.set(true);
+    this.reservaService.decidirReserva(reserva.id_Reserva, num_estado).subscribe({
+      next: () => { this.guardandoEdicion.set(false); this.cargarReservas(); },
+      error: err => { this.guardandoEdicion.set(false); alert(err.error?.mensaje || `No se pudo ${accion} la reserva.`); }
     });
   }
 }

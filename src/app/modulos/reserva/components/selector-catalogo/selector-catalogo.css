@@ -149,6 +149,14 @@
   font-size: 13px;
 }
 
+.catalogo-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #8a1c1c;
+  background: #fff0f0;
+}
+
 @media (max-width: 768px) {
   .catalogo-columnas {
     grid-template-columns: 1fr;

@@ -140,10 +140,22 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'reserva/disponibilidad',
+    loadComponent: () => import('./modulos/reserva/pages/catalogo-disponible-page').then(m => m.CatalogoDisponiblePageComponent),
+    canActivate: [authGuard, rolesGuard],
+    data: { rolPermitidos: ['Docente'] }
+  },
+  {
     path: 'reserva/crear',
     loadComponent: () => import('./modulos/reserva/pages/crear-reserva-page/crear-reserva-page').then(m => m.CrearReservaPageComponent),
     canActivate: [authGuard, rolesGuard],
     data: { rolPermitidos: ['Docente'] }
+  },
+  {
+    path: 'reservas/gestion',
+    loadComponent: () => import('./modulos/reserva/pages/gestion-reservas-page').then(m => m.GestionReservasPageComponent),
+    canActivate: [authGuard, rolesGuard],
+    data: { rolPermitidos: ['Tecnico', 'Gerente'] }
   },
   {
     path: 'reserva/consultar',

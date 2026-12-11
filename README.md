@@ -44,7 +44,8 @@ frontend no tuvo que cambiar.
 | Gestión de usuarios | ✅ migrado |
 | Inventario: equipos, accesorios, bajas y exportación a Excel | ✅ migrado |
 | Mantenimiento | ⏳ parcial: se envía a mantenimiento desde inventario, falta el módulo propio |
-| Reservas, préstamos y dashboard | ⏳ pendientes de migrar |
+| Reservas | ✅ solicitudes docentes y revisión por Técnico/Gerente |
+| Préstamos y dashboard | ⏳ pendientes de migrar |
 
 
 ---
@@ -127,9 +128,9 @@ npm start
 
 | Rol |  |
 | --- | --- |
-| Docente | Consultar disponibilidad, solicitar reservas y seguir sus préstamos |
-| Técnico | Registrar inventario, enviar y cerrar mantenimientos, entregar y recibir equipos |
-| Gerente | Gestión de usuarios, supervisión de inventario, mantenimientos y préstamos |
+| Docente | Consultar el catálogo de disponibilidad, solicitar y gestionar sus reservas, seguir sus préstamos |
+| Técnico | Registrar inventario, revisar reservas, gestionar mantenimientos y préstamos |
+| Gerente | Gestión de usuarios, supervisión de inventario, reservas, mantenimientos y préstamos |
 
 ## 👤 Credenciales de prueba
 

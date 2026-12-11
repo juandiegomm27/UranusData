@@ -47,16 +47,19 @@ export class Sidebar {
         { ruta: '/modulos/gestion-usuarios', etiqueta: 'Usuarios', icono: '/icons/usuarios.svg' },
         { ruta: '/modulos/inventario', etiqueta: 'Inventario', icono: '/icons/inventario.svg' },
         { ruta: '/modulos/mantenimiento', etiqueta: 'Mantenimiento', icono: '/icons/mantenimiento.svg' },
+        { ruta: '/reservas/gestion', etiqueta: 'Reservas', icono: '/icons/consultar.svg' },
         { ruta: '/prestamos/activos', etiqueta: 'Prestamos', icono: '/icons/prestamos.svg' },
       );
     } else if (this.rol === 'Tecnico') {
       base.push(
         { ruta: '/modulos/inventario', etiqueta: 'Inventario', icono: '/icons/inventario.svg' },
         { ruta: '/modulos/mantenimiento', etiqueta: 'Mantenimiento', icono: '/icons/mantenimiento.svg' },
+        { ruta: '/reservas/gestion', etiqueta: 'Reservas', icono: '/icons/consultar.svg' },
         { ruta: '/prestamos/activos', etiqueta: 'Prestamos', icono: '/icons/prestamos.svg' },
       );
     } else if (this.rol === 'Docente') {
       base.push(
+        { ruta: '/reserva/disponibilidad', etiqueta: 'Disponibilidad', icono: '/icons/consultar.svg' },
         { ruta: '/reserva/crear', etiqueta: 'Nueva reserva', icono: '/icons/mas.svg' },
         { ruta: '/reserva/consultar', etiqueta: 'Mis reservas', icono: '/icons/consultar.svg' },
         { ruta: '/reserva/editar', etiqueta: 'Editar reserva', icono: '/icons/editar.svg' }

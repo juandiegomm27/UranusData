@@ -17,7 +17,7 @@ export interface AccesorioDisponible {
   id_stock: number;
   id_accesorio: number;
   cantidad_disponible: number;
-  accesorio?: { nombre: string; modelo?: string };
+  accesorio?: { nombre: string; modelo?: string; tipo?: string };
   ubicacion?: { ubicacion: string };
 }
 
@@ -38,7 +38,7 @@ export interface ReservaDetalle {
   stock?: { accesorio?: { nombre: string } };
 }
 
-export type EstadoCalculadoReserva = 'activa' | 'no_recogida' | 'en_prestamo' | 'rechazada';
+export type EstadoCalculadoReserva = 'activa' | 'aprobada' | 'no_recogida' | 'en_prestamo' | 'rechazada';
 
 export interface Reserva {
   id_Reserva: number;
@@ -76,6 +76,14 @@ export class ReservaService {
 
   cancelarReserva(id: number): Observable<any> {
     return this.http.delete<any>(`${this.apiUrl}/${id}`);
+  }
+
+  obtenerReservasGestion(estado: number = 1): Observable<any> {
+    return this.http.get<any>(`${environment.apiUrl}/reservas`, { params: new HttpParams().set('estado', estado) });
+  }
+
+  decidirReserva(id: number, num_estado: 2 | 3): Observable<any> {
+    return this.http.patch<any>(`${environment.apiUrl}/reservas/${id}/estado`, { num_estado });
   }
 
   obtenerEstados(): Observable<any> {

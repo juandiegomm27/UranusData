@@ -1,6 +1,7 @@
-import { Component, EventEmitter, OnInit, Output, inject, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
 import {
   AccesorioDisponible,
   DetalleReservaPayload,
@@ -29,6 +30,7 @@ export class SelectorCatalogoComponent implements OnInit {
   private reservaService = inject(ReservaService);
 
   @Output() cambioSeleccion = new EventEmitter<DetalleReservaPayload[]>();
+  @Input() soloConsulta = false;
 
   // Signals: esta app corre sin zone.js, así que el estado que se llena
   // desde respuestas HTTP (asíncronas) debe ser un signal para que la
@@ -38,6 +40,7 @@ export class SelectorCatalogoComponent implements OnInit {
   accesorios = signal<AccesorioDisponible[]>([]);
   tipos = signal<TipoElemento[]>([]);
   cargando = signal(false);
+  mensajeError = signal('');
   seleccionados = signal<ItemSeleccionado[]>([]);
 
   busqueda = '';
@@ -52,16 +55,20 @@ export class SelectorCatalogoComponent implements OnInit {
 
   cargarCatalogo(): void {
     this.cargando.set(true);
-    this.reservaService.obtenerElementosDisponibles(this.busqueda, this.tipoSeleccionado).subscribe({
-      next: (res) => {
-        this.elementos.set(res.data || []);
+    this.mensajeError.set('');
+    forkJoin({
+      elementos: this.reservaService.obtenerElementosDisponibles(this.busqueda, this.tipoSeleccionado),
+      accesorios: this.reservaService.obtenerAccesoriosDisponibles(this.busqueda, this.tipoSeleccionado)
+    }).subscribe({
+      next: ({ elementos, accesorios }) => {
+        this.elementos.set(elementos.data || []);
+        this.accesorios.set(accesorios.data || []);
         this.cargando.set(false);
       },
-      error: () => this.cargando.set(false)
-    });
-
-    this.reservaService.obtenerAccesoriosDisponibles(this.busqueda, this.tipoSeleccionado).subscribe({
-      next: (res) => this.accesorios.set(res.data || [])
+      error: () => {
+        this.cargando.set(false);
+        this.mensajeError.set('No se pudo cargar el catálogo. Intenta buscar de nuevo.');
+      }
     });
   }
 

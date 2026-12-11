@@ -1,15 +1,16 @@
 <div class="modulo-container">
   <div class="modulo-header">
-    <h2>{{ modoEdicion ? 'EDITAR RESERVA' : 'MIS RESERVAS' }}</h2>
+    <h2>{{ modoGestion ? 'SOLICITUDES DE RESERVA' : (modoEdicion ? 'EDITAR RESERVA' : 'MIS RESERVAS') }}</h2>
   </div>
 
-  <div class="pestanas-reserva">
+  @if (!modoGestion) { <div class="pestanas-reserva">
     <button class="pestana-btn" [class.pestana-activa]="pestanaActiva === 'activa'" (click)="cambiarPestana('activa')">
       Activas ({{ contar('activa') }})
     </button>
     <button class="pestana-btn" [class.pestana-activa]="pestanaActiva === 'no_recogida'" (click)="cambiarPestana('no_recogida')">
       No recogidas ({{ contar('no_recogida') }})
     </button>
+    <button class="pestana-btn" [class.pestana-activa]="pestanaActiva === 'aprobada'" (click)="cambiarPestana('aprobada')">Aprobadas ({{ contar('aprobada') }})</button>
     <button class="pestana-btn" [class.pestana-activa]="pestanaActiva === 'en_prestamo'" (click)="cambiarPestana('en_prestamo')">
       En préstamo ({{ contar('en_prestamo') }})
     </button>
@@ -19,7 +20,7 @@
     <button class="pestana-btn" [class.pestana-activa]="pestanaActiva === 'todas'" (click)="cambiarPestana('todas')">
       Todas
     </button>
-  </div>
+  </div> }
 
   @if (cargando()) {
     <div class="cargando">Cargando tus reservas...</div>
@@ -31,11 +32,12 @@
         <thead>
           <tr>
             <th>#</th>
+            @if (modoGestion) { <th>Docente</th> }
             <th>Elementos</th>
             <th>Fecha reserva</th>
             <th>Plazo</th>
             <th>Estado</th>
-            @if (modoEdicion) {
+            @if (modoEdicion || modoGestion) {
               <th>Acciones</th>
             }
           </tr>
@@ -44,16 +46,20 @@
           @for (reserva of reservasFiltradas; track reserva.id_Reserva) {
             <tr>
               <td><strong>#{{ reserva.id_Reserva }}</strong></td>
+              @if (modoGestion) { <td>{{ $any(reserva).docente?.nombre }} {{ $any(reserva).docente?.apellido }} · {{ reserva.documento }}</td> }
               <td>{{ nombresDetalles(reserva) }}</td>
               <td>{{ reserva.fecha | date:'shortDate' }}</td>
               <td>{{ reserva.plazo ? (reserva.plazo | date:'shortDate') : 'Sin definir' }}</td>
               <td>
                 <span class="estado-badge" [ngClass]="claseEstado(reserva)">{{ etiquetaEstado(reserva) }}</span>
               </td>
-              @if (modoEdicion) {
+            @if (modoEdicion || modoGestion) {
                 <td>
                   <div class="botones-accion-tabla">
-                    <button
+                    @if (modoGestion) {
+                    <button class="btn-icon" [disabled]="guardandoEdicion()" (click)="revisarReserva(reserva, 2)">Aprobar</button>
+                    <button class="btn-icon btn-icon-danger" [disabled]="guardandoEdicion()" (click)="revisarReserva(reserva, 3)">Rechazar</button>
+                    } @else { <button
                       class="btn-icon btn-icon-ver"
                       [disabled]="!puedeEditar(reserva)"
                       (click)="abrirEdicion(reserva)">
@@ -65,6 +71,7 @@
                       (click)="cancelarReserva(reserva)">
                       Cancelar
                     </button>
+                    }
                   </div>
                 </td>
               }

@@ -14,7 +14,7 @@
     <button type="button" class="btn-buscar" (click)="buscar()">Buscar</button>
   </div>
 
-  @if (seleccionados().length > 0) {
+  @if (!soloConsulta && seleccionados().length > 0) {
     <div class="seleccionados-panel">
       <h4>Elementos seleccionados</h4>
       @for (item of seleccionados(); track item) {
@@ -36,6 +36,8 @@
 
   @if (cargando()) {
     <p class="cargando">Cargando catálogo disponible...</p>
+  } @else if (mensajeError()) {
+    <p class="catalogo-error">{{ mensajeError() }}</p>
   } @else {
     <div class="catalogo-columnas">
       <div class="catalogo-columna">
@@ -47,15 +49,16 @@
           <div class="catalogo-item" [class.catalogo-item-seleccionado]="estaSeleccionadoElemento(elemento.id_elemento)">
             <div class="catalogo-item-info">
               <strong>{{ elemento.nombre_elemento }}</strong>
-              <span>{{ elemento.tipo?.tipo }} · {{ elemento.ubicacion?.ubicacion }}</span>
+              <span>{{ elemento.cod_elemento || 'Sin código' }} · {{ elemento.tipo?.tipo }} · {{ elemento.modelo || 'Sin modelo' }} · {{ elemento.ubicacion?.ubicacion }}</span>
+              @if (elemento.descripcion) { <span>{{ elemento.descripcion }}</span> }
             </div>
-            <button
+            @if (!soloConsulta) { <button
               type="button"
               class="btn-agregar"
               [disabled]="estaSeleccionadoElemento(elemento.id_elemento)"
               (click)="agregarElemento(elemento)">
               {{ estaSeleccionadoElemento(elemento.id_elemento) ? 'Agregado' : '+ Agregar' }}
-            </button>
+            </button> }
           </div>
         }
       </div>
@@ -69,15 +72,15 @@
           <div class="catalogo-item" [class.catalogo-item-seleccionado]="estaSeleccionadoAccesorio(accesorio.id_stock)">
             <div class="catalogo-item-info">
               <strong>{{ accesorio.accesorio?.nombre }}</strong>
-              <span>{{ accesorio.ubicacion?.ubicacion }} · {{ accesorio.cantidad_disponible }} disp.</span>
+              <span>{{ accesorio.accesorio?.tipo || 'Accesorio' }} · {{ accesorio.accesorio?.modelo || 'Sin modelo' }} · {{ accesorio.ubicacion?.ubicacion }} · {{ accesorio.cantidad_disponible }} disponibles</span>
             </div>
-            <button
+            @if (!soloConsulta) { <button
               type="button"
               class="btn-agregar"
               [disabled]="estaSeleccionadoAccesorio(accesorio.id_stock)"
               (click)="agregarAccesorio(accesorio)">
               {{ estaSeleccionadoAccesorio(accesorio.id_stock) ? 'Agregado' : '+ Agregar' }}
-            </button>
+            </button> }
           </div>
         }
       </div>
