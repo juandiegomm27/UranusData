@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { HeaderPublico } from './layout/header/header-publico';
 import { HeaderPrivado } from './layout/header/header-privado';
 import { Sidebar } from './layout/sidebar/sidebar';
 import { FondoService } from './core/service/fondo';
@@ -9,7 +8,7 @@ import { FondoService } from './core/service/fondo';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, HeaderPublico, HeaderPrivado, Sidebar],
+  imports: [RouterOutlet, CommonModule, HeaderPrivado, Sidebar],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
