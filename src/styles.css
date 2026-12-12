@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap');
-
 :root {
   /* Colores principales y estados */
   --color-primario: #024F82;
@@ -38,8 +36,8 @@
   --texto-sobre-primario: #FFFFFF;
 
   /* Tipografía */
-  --fuente-cuerpo: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
-  --fuente-titulo: 'Lexend', 'Nunito', sans-serif;
+  --fuente-cuerpo: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --fuente-titulo: 'Lexend', 'Nunito', system-ui, sans-serif;
 
   /* Radios y sombras */
   --radio-sm: 6px;

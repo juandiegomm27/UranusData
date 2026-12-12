@@ -344,6 +344,22 @@ curl "http://localhost:8000/api/gestion/usuario/prestamos-activos/exportar" \
 | GET | **/mantenimiento/opciones** | Tipos y estados de mantenimiento |
 | PUT | **/mantenimiento/{id}/completar** | Body: **observaciones**, **cod_estado_mantenimiento** (**2** pausa, **3** finalizado, **4** baja) |
 
+### 📅 RESERVAS (Docente y revisión por Técnico/Gerente)
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | **/catalogo/tipos-elemento** | Tipos para filtrar el catálogo |
+| GET | **/catalogo/elementos-disponibles** | Todos los equipos disponibles; acepta **search** y **tipo** |
+| GET | **/catalogo/accesorios-disponibles** | Accesorios con existencias por ubicación; acepta **search** y **tipo** |
+| GET | **/mis-reserva** | Reservas del docente autenticado |
+| POST | **/mis-reserva** | Crea solicitud con **fecha**, **plazo** y **detalles** (id_elemento o id_stock y cantidad) |
+| PUT | **/mis-reserva/{id}** | Edita fecha, plazo o detalles mientras siga pendiente |
+| DELETE | **/mis-reserva/{id}** | Cancela una solicitud pendiente |
+| GET | **/reservas?estado=1** | Bandeja de solicitudes pendientes para Técnico/Gerente |
+| PATCH | **/reservas/{id}/estado** | Revisa solicitud. Body: **num_estado** (**2** aprobar, **3** rechazar) |
+
+Una aprobación mantiene el elemento apartado mientras la solicitud esté vigente. La entrega y recepción física pertenecen al módulo de préstamos, que sigue pendiente de migración. Los docentes solo pueden modificar o cancelar sus propias solicitudes pendientes.
+
 ---
 
 ## 🔄 Formatos de Respuesta

@@ -23,11 +23,21 @@ com.uranusdata
 ├── shared              Respuestas de la API, errores, CORS, correo, límites de peticiones
 ├── auth                Login, logout y recuperación de contraseña
 ├── usuarios            Perfil propio y gestión de usuarios
+├── reservas            Solicitudes, catálogo y préstamos
+│   ├── api              Contrato de consulta para otros módulos
+│   ├── controller       Endpoints agrupados por caso de uso
+│   ├── service          Reglas y coordinación de operaciones
+│   ├── repository       Consultas y escrituras SQL
+│   └── dto              Datos de entrada de la API
 └── inventario
     ├── equipos         Activos con serial, catálogos e historial de bajas
     ├── accesorios      Repuestos por cantidad y sus existencias por ubicación
     └── exportacion     Descarga del inventario en Excel (Apache POI)
 ```
+
+Inventario consume los movimientos de préstamo por el contrato público de `reservas.api`;
+no necesita conocer las consultas internas del módulo de reservas. En Angular, la reserva
+está organizada por `models`, `services`, `components` y páginas separadas por pantalla.
 
 
 ### Migración en curso
@@ -44,7 +54,8 @@ frontend no tuvo que cambiar.
 | Gestión de usuarios | ✅ migrado |
 | Inventario: equipos, accesorios, bajas y exportación a Excel | ✅ migrado |
 | Mantenimiento | ⏳ parcial: se envía a mantenimiento desde inventario, falta el módulo propio |
-| Reservas, préstamos y dashboard | ⏳ pendientes de migrar |
+| Reservas | ✅ solicitudes docentes y revisión por Técnico/Gerente |
+| Préstamos y dashboard | ⏳ pendientes de migrar |
 
 
 ---
@@ -127,9 +138,9 @@ npm start
 
 | Rol |  |
 | --- | --- |
-| Docente | Consultar disponibilidad, solicitar reservas y seguir sus préstamos |
-| Técnico | Registrar inventario, enviar y cerrar mantenimientos, entregar y recibir equipos |
-| Gerente | Gestión de usuarios, supervisión de inventario, mantenimientos y préstamos |
+| Docente | Consultar el catálogo de disponibilidad, solicitar y gestionar sus reservas, seguir sus préstamos |
+| Técnico | Registrar inventario, revisar reservas, gestionar mantenimientos y préstamos |
+| Gerente | Gestión de usuarios, supervisión de inventario, reservas, mantenimientos y préstamos |
 
 ## 👤 Credenciales de prueba
 

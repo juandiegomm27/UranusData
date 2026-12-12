@@ -2,55 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-
-export interface ElementoDisponible {
-  id_elemento: number;
-  cod_elemento?: string;
-  nombre_elemento: string;
-  modelo?: string;
-  descripcion?: string;
-  tipo?: { tipo: string };
-  ubicacion?: { ubicacion: string };
-}
-
-export interface AccesorioDisponible {
-  id_stock: number;
-  id_accesorio: number;
-  cantidad_disponible: number;
-  accesorio?: { nombre: string; modelo?: string };
-  ubicacion?: { ubicacion: string };
-}
-
-export interface DetalleReservaPayload {
-  id_elemento?: number;
-  id_stock?: number;
-  cantidad: number;
-}
-
-export interface ReservaDetalle {
-  id_detalle: number;
-  id_elemento: number | null;
-  id_stock: number | null;
-  cantidad_solicitada: number;
-  cantidad_entregada: number;
-  cantidad_devuelta: number;
-  elemento?: { nombre_elemento: string };
-  stock?: { accesorio?: { nombre: string } };
-}
-
-export type EstadoCalculadoReserva = 'activa' | 'no_recogida' | 'en_prestamo' | 'rechazada';
-
-export interface Reserva {
-  id_Reserva: number;
-  Num_estado: number;
-  documento: string;
-  fecha: string;
-  plazo: string | null;
-  estado?: { Num_estado: number; estado: string };
-  detalles?: ReservaDetalle[];
-  prestamo?: any;
-  estado_calculado?: EstadoCalculadoReserva;
-}
+import { DetalleReservaPayload } from '../models/reserva.models';
 
 @Injectable({
   providedIn: 'root'
@@ -76,6 +28,14 @@ export class ReservaService {
 
   cancelarReserva(id: number): Observable<any> {
     return this.http.delete<any>(`${this.apiUrl}/${id}`);
+  }
+
+  obtenerReservasGestion(estado: number = 1): Observable<any> {
+    return this.http.get<any>(`${environment.apiUrl}/reservas`, { params: new HttpParams().set('estado', estado) });
+  }
+
+  decidirReserva(id: number, num_estado: 2 | 3): Observable<any> {
+    return this.http.patch<any>(`${environment.apiUrl}/reservas/${id}/estado`, { num_estado });
   }
 
   obtenerEstados(): Observable<any> {

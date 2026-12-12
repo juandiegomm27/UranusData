@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SelectorCatalogoComponent } from '../../components/selector-catalogo/selector-catalogo';
-import { DetalleReservaPayload, ReservaService } from '../../services/reserva.service';
+import { DetalleReservaPayload } from '../../models/reserva.models';
+import { ReservaService } from '../../services/reserva.service';
 
 @Component({
   selector: 'app-crear-reserva-page',

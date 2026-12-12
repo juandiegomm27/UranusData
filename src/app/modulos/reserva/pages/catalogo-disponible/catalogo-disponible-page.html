@@ -1,0 +1,13 @@
+<div class="modulo-container">
+  <div class="catalogo-header">
+    <div>
+      <h2>Disponibilidad de elementos</h2>
+      <p>Consulta los equipos y accesorios que puedes solicitar. La disponibilidad se actualiza desde el inventario.</p>
+    </div>
+    <a class="btn-nueva-reserva" routerLink="/reserva/crear">Solicitar elementos</a>
+  </div>
+
+  <section class="catalogo-card" aria-label="Catálogo disponible para reservar">
+    <app-selector-catalogo [soloConsulta]="true"></app-selector-catalogo>
+  </section>
+</div>

@@ -15,11 +15,16 @@ import com.uranusdata.inventario.equipos.repository.MarcaRepository;
 import com.uranusdata.inventario.equipos.repository.TipoElementoRepository;
 import com.uranusdata.inventario.equipos.repository.UbiElementoRepository;
 import com.uranusdata.shared.web.ApiException;
+import com.uranusdata.reservas.api.MovimientoPrestamo;
+import com.uranusdata.reservas.api.ReservaHistorialApi;
 import org.springframework.jdbc.core.JdbcTemplate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.time.Instant;
+import java.time.OffsetDateTime;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -43,19 +48,22 @@ public class EquipoService {
     private final EstadoElementoRepository estados;
     private final UbiElementoRepository ubicaciones;
     private final JdbcTemplate jdbc;
+    private final ReservaHistorialApi historialReservas;
 
     public EquipoService(EquipoRepository equipos,
             TipoElementoRepository tipos,
             MarcaRepository marcas,
             EstadoElementoRepository estados,
             UbiElementoRepository ubicaciones,
-            JdbcTemplate jdbc) {
+            JdbcTemplate jdbc,
+            ReservaHistorialApi historialReservas) {
         this.equipos = equipos;
         this.tipos = tipos;
         this.marcas = marcas;
         this.estados = estados;
         this.ubicaciones = ubicaciones;
         this.jdbc = jdbc;
+        this.historialReservas = historialReservas;
     }
 
     /** Crea un activo fijo y registra el alta en el historial de movimientos. */
@@ -234,13 +242,35 @@ public class EquipoService {
             throw new ApiException(HttpStatus.NOT_FOUND, "Equipo no encontrado");
         int tam = perPage == null || perPage < 1 ? 10 : Math.min(perPage, 100);
         int pag = page == null || page < 1 ? 1 : page;
-        long total = jdbc.queryForObject("SELECT count(*) FROM inventario_movimientos WHERE id_elemento=?", Long.class,
-                id);
-        List<Map<String, Object>> filas = jdbc.queryForList(
-                "SELECT * FROM inventario_movimientos WHERE id_elemento=? ORDER BY fecha DESC,id_movimiento DESC LIMIT ? OFFSET ?",
-                id, tam, (pag - 1) * tam);
+        List<Map<String,Object>> movimientos=jdbc.queryForList(
+                "SELECT * FROM inventario_movimientos WHERE id_elemento=?",id);
+        for(MovimientoPrestamo prestamo:historialReservas.movimientosPrestamoDelEquipo(id)) {
+            Map<String,Object> movimiento=new LinkedHashMap<>();
+            movimiento.put("id_movimiento",prestamo.idMovimiento());
+            movimiento.put("tipo",prestamo.tipo());
+            movimiento.put("descripcion",prestamo.descripcion());
+            movimiento.put("datos",null);
+            movimiento.put("documento",prestamo.documento());
+            movimiento.put("usuario",prestamo.usuario());
+            movimiento.put("fecha",prestamo.fecha());
+            movimientos.add(movimiento);
+        }
+        movimientos.sort(Comparator
+                .comparing((Map<String,Object> fila)->fechaMovimiento(fila.get("fecha")),Comparator.nullsLast(Comparator.reverseOrder()))
+                .thenComparing(fila->((Number)fila.get("id_movimiento")).longValue(),Comparator.reverseOrder()));
+        long total=movimientos.size();
+        int desde=Math.min((pag-1)*tam,movimientos.size());
+        int hasta=Math.min(desde+tam,movimientos.size());
+        List<Map<String,Object>> filas=movimientos.subList(desde,hasta);
         return Map.of("data", filas, "total", total, "current_page", pag, "per_page", tam, "last_page",
                 Math.max(1, (int) Math.ceil((double) total / tam)));
+    }
+
+    private static Instant fechaMovimiento(Object fecha) {
+        if(fecha instanceof OffsetDateTime offset) return offset.toInstant();
+        if(fecha instanceof java.util.Date date) return date.toInstant();
+        if(fecha instanceof Instant instant) return instant;
+        return null;
     }
 
     private void validarUnicos(String codigo, String serial, Integer id) {

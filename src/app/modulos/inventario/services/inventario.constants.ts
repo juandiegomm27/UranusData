@@ -25,7 +25,8 @@ const TIPO_MOVIMIENTO: Record<string, { etiqueta: string; clase: string }> = {
   traslado: { etiqueta: 'Traslado', clase: 'estado-devuelto' },
   vinculo: { etiqueta: 'Vínculo', clase: 'estado-devuelto' },
   baja: { etiqueta: 'Baja', clase: 'estado-baja' },
-  restauracion: { etiqueta: 'Restauración', clase: 'estado-activo' }
+  restauracion: { etiqueta: 'Restauración', clase: 'estado-activo' },
+  prestamo: { etiqueta: 'Préstamo', clase: 'estado-prestamo' }
 };
 
 export function etiquetaTipoMovimiento(tipo: string): string {
