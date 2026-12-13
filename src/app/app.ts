@@ -16,36 +16,16 @@ export class AppComponent implements OnInit {
   rutaActual = '';
   rutasProtegidas = ['/home', '/modulos', '/perfil', '/usuario', '/prestamos-activos', '/prestamos', '/reserva'];
 
-  constructor(
-    private router: Router,
-    private fondoService: FondoService
-  ) {}
-
+  // FondoService se inyecta aunque no se use: es providedIn 'root' y su
+  // constructor es el que arranca el tema. Sin esto no se aplica en público.
+  constructor(private router: Router, private fondoService: FondoService) {}
   ngOnInit() {
     this.router.events.subscribe(() => {
       this.rutaActual = this.router.url;
     });
-
-    this.aplicarModoOscuro();
-    setInterval(() => {
-      this.aplicarModoOscuro();
-    }, 500);
   }
 
   estaEnRutaProtegida(): boolean {
     return this.rutasProtegidas.some(ruta => this.rutaActual.startsWith(ruta));
-  }
-
-  private aplicarModoOscuro(): void {
-    const pagina = document.querySelector('.pagina') as HTMLElement;
-    if (!pagina) return;
-
-    if (this.fondoService.isOscuro()) {
-      pagina.classList.add('modo-oscuro');
-      document.body.classList.add('dark-mode');
-    } else {
-      pagina.classList.remove('modo-oscuro');
-      document.body.classList.remove('dark-mode');
-    }
   }
 }

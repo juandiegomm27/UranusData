@@ -30,12 +30,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Recuperacion de contraseña por correo, en tres pasos: pedir el enlace,
- * verificar el token al abrirlo y confirmar la contraseña nueva.
- *
- * Del token solo se guarda su SHA-256. El token en claro existe unicamente
- * dentro del enlace que recibe el usuario; ni el log ni la respuesta JSON lo
- * contienen, y la base de datos tampoco.
+ * Del token solo se guarda su SHA-256: en claro existe únicamente dentro del
+ * enlace que recibe el usuario, ni en el log ni en la base.
  */
 @Service
 public class RecuperacionService {
@@ -83,9 +79,8 @@ public class RecuperacionService {
     }
 
     /**
-     * Crea el token y manda el enlace. Si el correo no sale, la transaccion se
-     * deshace y el token no queda guardado: no tiene sentido dejar vivo un enlace
-     * que el usuario nunca recibio.
+     * Si el correo no sale, la transacción se deshace y el token no queda:
+     * no tiene sentido dejar vivo un enlace que el usuario nunca recibió.
      */
     @Transactional
     public void solicitar(SolicitarRecuperacionRequest peticion, String ip) {
@@ -172,13 +167,8 @@ public class RecuperacionService {
     }
 
     /**
-     * Token vigente o excepcion.
-     *
-     * El registro expirado NO se borra aqui. Borrarlo y lanzar la excepcion a
-     * continuacion no sirve de nada: la excepcion deshace la transaccion y con ella
-     * el borrado. Y tampoco hace falta: la clave primaria es el documento, asi que
-     * cada usuario tiene como maximo una fila, un token expirado ya no abre nada y
-     * la siguiente solicitud lo sobrescribe.
+     * El expirado no se borra: la excepción deshace la transacción y con ella el
+     * borrado. Tampoco hace falta, porque la siguiente solicitud lo sobrescribe.
      */
     private PasswordResetToken buscarVigente(String token) {
         PasswordResetToken registro = tokens.findByTokenHash(hash(token))

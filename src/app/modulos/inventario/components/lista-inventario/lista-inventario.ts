@@ -106,11 +106,8 @@ export class ListaInventarioComponent extends PaginationHelper implements OnInit
   }
 
   /**
-   * Descarga el inventario en Excel.
-   *
-   * Manda la pestaña activa y los mismos filtros de la tabla, así que el
-   * archivo trae lo que se está viendo. Lo que no manda es la página: el
-   * Excel sale completo, no solo las 10 filas en pantalla.
+   * Manda la pestaña y los filtros de la tabla, pero no la página: el Excel
+   * sale completo, no solo las 10 filas en pantalla.
    */
   exportarExcel(): void {
     if (this.exportando) { return; }
@@ -161,9 +158,8 @@ export class ListaInventarioComponent extends PaginationHelper implements OnInit
   }
 
   /**
-   * Un blob no se puede "abrir" sin más: hay que darle una URL temporal al
-   * navegador, pinchar un enlace invisible y soltar la URL después, o la
-   * memoria del archivo se queda retenida en la pestaña.
+   * Un blob necesita una URL temporal y un enlace invisible. Hay que soltar
+   * la URL después o el archivo se queda en memoria de la pestaña.
    */
   private descargar(contenido: Blob, nombre: string): void {
     const url = window.URL.createObjectURL(contenido);

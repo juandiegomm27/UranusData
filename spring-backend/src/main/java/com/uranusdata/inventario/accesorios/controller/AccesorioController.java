@@ -3,7 +3,7 @@ package com.uranusdata.inventario.accesorios.controller;
 import com.uranusdata.inventario.accesorios.dto.AccesorioPageResponse;
 import com.uranusdata.inventario.accesorios.dto.AccesorioRequest;
 import com.uranusdata.inventario.accesorios.dto.TrasladoStockRequest;
-import com.uranusdata.inventario.accesorios.services.AccesorioService;
+import com.uranusdata.inventario.accesorios.service.AccesorioService;
 import jakarta.validation.Valid;
 import java.util.Map;
 import org.springframework.http.HttpStatus;

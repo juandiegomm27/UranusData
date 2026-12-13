@@ -53,7 +53,6 @@ export class ActivarUsuarioComponent implements OnInit {
 
     this.authService.validarUsuarioActivar(documento).subscribe({
       next: (respuesta: any) => {
-        console.log('Usuario encontrado:', respuesta);
         this.usuarioEncontrado = respuesta.usuario;
         this.datosForm.patchValue({
           primerNombre: respuesta.usuario.nombre || '',
@@ -101,7 +100,6 @@ export class ActivarUsuarioComponent implements OnInit {
 
     this.authService.activarCuenta(documento, password, confirmPassword).subscribe({
       next: (respuesta: any) => {
-        console.log('Cuenta activada:', respuesta);
         this.router.navigate(['/login']);
       },
       error: (err: any) => {

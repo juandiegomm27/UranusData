@@ -84,7 +84,6 @@ export class CrearUsuario implements OnInit {
         }
       },
       error: (err: any) => {
-        console.log('Error recibido del servidor:', err); 
         
         this.cargando = false;
 

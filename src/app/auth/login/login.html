@@ -106,18 +106,6 @@
           @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
             <small class="error-msg">La contraseña es obligatoria (mínimo 6 caracteres).</small>
           }
-
-          <label class="show-password-label">
-            <input
-              type="checkbox"
-              class="form-checkbox"
-              #togglePass
-              (change)="passwordInput.type = togglePass.checked ? 'text' : 'password'"
-              [disabled]="cargando()"
-            >
-            <span class="custom-checkbox"></span>
-            <span class="checkbox-text-secondary">Mostrar contraseña</span>
-          </label>
         </div>
 
         <button type="submit" class="btn-submit" [disabled]="cargando()">

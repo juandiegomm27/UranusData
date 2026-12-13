@@ -1,7 +1,7 @@
 package com.uranusdata.inventario.accesorios.controller;
 
 import com.uranusdata.inventario.accesorios.dto.BajaAccesorioRequest;
-import com.uranusdata.inventario.accesorios.services.AccesorioService;
+import com.uranusdata.inventario.accesorios.service.AccesorioService;
 import jakarta.validation.Valid;
 import java.util.Map;
 import org.springframework.security.access.prepost.PreAuthorize;

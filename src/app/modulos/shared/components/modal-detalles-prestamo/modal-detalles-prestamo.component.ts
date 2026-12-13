@@ -40,9 +40,8 @@ export class ModalDetallesPrestamoComponent implements OnInit {
   }
 
   /**
-   * Mientras el préstamo sigue "Solicitado" (aún no se entregó físicamente),
-   * lo único que tiene sentido es entregarlo: no existe todavía un equipo en
-   * manos del docente que se pueda marcar como devuelto/perdido/dañado.
+   * Mientras está "Solicitado" solo cabe entregarlo: nadie tiene aún el
+   * equipo, así que devuelto, perdido o dañado no significan nada.
    */
   get opcionesEstado() {
     if (this.prestamo?.cod_estado_prestamo === 1) {

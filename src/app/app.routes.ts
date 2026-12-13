@@ -15,9 +15,12 @@ export const routes: Routes = [
     loadComponent: () => import('./auth/login/login').then(m => m.LoginComponent) 
   },
 
-  { 
-    path: 'activar-usuario', 
-    loadComponent: () => import('./auth/activar-usuario/activar-usuario').then(m => m.ActivarUsuarioComponent)
+  // Las cinco pantallas que siguen no tienen backend: muestran el aviso de
+  // "en desarrollo" en vez de lanzar peticiones que acaban en 404.
+  {
+    path: 'activar-usuario',
+    component: EnConstruccion,
+    data: { nombreModulo: 'Activar usuario' }
   },
 
   { 
@@ -38,21 +41,24 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
 
-{ 
+{
   path: 'usuario/contacto',
-  loadComponent: () => import('./soporte/contacto-interno/contacto-interno').then(m => m.ContactoInternoComponent),
-  canActivate: [authGuard] 
+  component: EnConstruccion,
+  data: { nombreModulo: 'Soporte' },
+  canActivate: [authGuard]
 },
 
   { 
-  path: 'usuario/ajustes', 
-  loadComponent: () => import('./usuario/ajustes/ajustes').then(m => m.Ajustes),
+  path: 'usuario/ajustes',
+  component: EnConstruccion,
+  data: { nombreModulo: 'Ajustes' },
   canActivate: [authGuard]
   },
   
   { 
-    path: 'usuario/notificaciones', 
-    loadComponent: () => import('./usuario/notificaciones/notificaciones').then(m => m.Notificaciones),
+    path: 'usuario/notificaciones',
+    component: EnConstruccion,
+    data: { nombreModulo: 'Notificaciones' },
     canActivate: [authGuard]
   },
   

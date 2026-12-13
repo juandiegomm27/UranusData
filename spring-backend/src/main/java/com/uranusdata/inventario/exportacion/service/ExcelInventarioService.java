@@ -3,7 +3,7 @@ package com.uranusdata.inventario.exportacion.service;
 import com.uranusdata.inventario.accesorios.repository.AccesorioRepository;
 import com.uranusdata.inventario.equipos.domain.Equipo;
 import com.uranusdata.inventario.equipos.dto.FiltroEquipos;
-import com.uranusdata.inventario.equipos.service.EquipoService;
+import com.uranusdata.inventario.equipos.service.EquipoConsultaService;
 import com.uranusdata.shared.web.ApiException;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -26,24 +26,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Genera el .xlsx del inventario con Apache POI.
- *
- * Dos decisiones que conviene tener claras para defenderlas:
- *
- *   1. Exporta lo que el usuario está viendo. Recibe los mismos filtros que
- *      la tabla y los aplica con el mismo código, así que el archivo nunca
- *      dice una cosa distinta de la pantalla. Lo que no lleva es la
- *      paginación: el Excel sale completo, no solo la página en curso.
- *
- *   2. En accesorios, cada fila es un lote (accesorio + ubicación), no un
- *      accesorio. Es la unidad real del módulo: 30 ganchos en Almacén y 20
- *      en Sala 1 son dos existencias distintas, y juntarlas en una fila
- *      escondería justo el dato que se quiere revisar.
- *
- * El archivo se arma entero en memoria y se devuelve como byte[]. Con el
- * inventario de un colegio (cientos de filas) son unos pocos cientos de KB;
- * si algún día fueran decenas de miles habría que pasar a SXSSFWorkbook, que
- * escribe en disco por bloques.
+ * Exporta con los mismos filtros de la tabla pero sin paginar, y una fila por
+ * lote: 30 ganchos en Almacén y 20 en Sala 1 son existencias distintas.
  */
 @Service
 public class ExcelInventarioService {
@@ -52,19 +36,19 @@ public class ExcelInventarioService {
     private static final int MAX_FILAS = 50_000;
 
     private static final String[] COLUMNAS_EQUIPOS = {
-        "Código", "Nombre", "Serial", "Modelo", "Tipo", "Marca",
-        "Estado", "Ubicación", "Pertenece a", "N.º componentes", "Descripción"
+            "Código", "Nombre", "Serial", "Modelo", "Tipo", "Marca",
+            "Estado", "Ubicación", "Pertenece a", "N.º componentes", "Descripción"
     };
 
     private static final String[] COLUMNAS_ACCESORIOS = {
-        "Accesorio", "Modelo", "Tipo", "Marca", "Ubicación",
-        "Cantidad total", "Disponible", "En uso", "Descripción"
+            "Accesorio", "Modelo", "Tipo", "Marca", "Ubicación",
+            "Cantidad total", "Disponible", "En uso", "Descripción"
     };
 
-    private final EquipoService equipos;
+    private final EquipoConsultaService equipos;
     private final AccesorioRepository accesorios;
 
-    public ExcelInventarioService(EquipoService equipos, AccesorioRepository accesorios) {
+    public ExcelInventarioService(EquipoConsultaService equipos, AccesorioRepository accesorios) {
         this.equipos = equipos;
         this.accesorios = accesorios;
     }
@@ -100,6 +84,7 @@ public class ExcelInventarioService {
 
             cerrar(hoja, COLUMNAS_EQUIPOS.length, filas.size());
             return aBytes(libro);
+
         } catch (IOException ex) {
             throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR,
                     "No se pudo generar el archivo de Excel");
@@ -108,8 +93,7 @@ public class ExcelInventarioService {
 
     /** Hoja «Repuestos y consumibles»: un lote (accesorio + ubicación) por fila. */
     public byte[] accesorios(String busqueda, Integer tipo, Integer marca, Integer ubicacion) {
-        List<Map<String, Object>> items =
-                accesorios.listar(busqueda, tipo, marca, ubicacion, 1, MAX_FILAS);
+        List<Map<String, Object>> items = accesorios.listar(busqueda, tipo, marca, ubicacion, 1, MAX_FILAS);
 
         try (Workbook libro = new XSSFWorkbook()) {
             var hoja = libro.createSheet("Repuestos y consumibles");
@@ -126,9 +110,6 @@ public class ExcelInventarioService {
             for (Map<String, Object> item : items) {
                 List<Map<String, Object>> lotes = stocks(item);
                 if (lotes.isEmpty()) {
-                    // Un accesorio dado de alta al que todavía no se le ha
-                    // repartido existencia. Sale igual, con la ubicación en
-                    // blanco: ocultarlo haría cuadrar mal el conteo.
                     escribirAccesorio(hoja.createRow(n++), estilos, item, null);
                     continue;
                 }
@@ -145,15 +126,15 @@ public class ExcelInventarioService {
         }
     }
 
-    // ---------------------------------------------------------------- filas
+    // filas
 
     private void escribirAccesorio(Row fila, Estilos estilos,
             Map<String, Object> item, Map<String, Object> lote) {
 
         Integer total = lote == null ? entero(item.get("cantidad_total"))
-                                     : entero(lote.get("cantidad_total"));
+                : entero(lote.get("cantidad_total"));
         Integer libre = lote == null ? entero(item.get("cantidad_disponible"))
-                                     : entero(lote.get("cantidad_disponible"));
+                : entero(lote.get("cantidad_disponible"));
 
         int c = 0;
         texto(fila, c++, cadena(item.get("nombre")), estilos.celda);
@@ -163,18 +144,13 @@ public class ExcelInventarioService {
         texto(fila, c++, lote == null ? "Sin asignar" : anidado(lote.get("ubicacion"), "ubicacion"), estilos.celda);
         numero(fila, c++, total, estilos.numero);
         numero(fila, c++, libre, estilos.numero);
-        // «En uso» no está en la base: es la resta, y se calcula aquí para que
-        // quien abra el archivo no tenga que hacerla a mano.
         numero(fila, c++, total == null || libre == null ? null : total - libre, estilos.numero);
         texto(fila, c, cadena(item.get("descripcion")), estilos.celda);
     }
 
     /**
-     * Cuántos componentes cuelgan de cada equipo, contados de una pasada.
-     *
-     * De una pasada y no preguntando equipo por equipo: con un bucle dentro
-     * de otro el trabajo crece al cuadrado, y lo que con 200 filas no se nota
-     * con 20.000 deja el Excel colgado.
+     * De una pasada y no equipo por equipo: con un bucle dentro de otro el
+     * trabajo crece al cuadrado y con 20.000 filas deja el Excel colgado.
      */
     private Map<Integer, Integer> contarComponentes(List<Equipo> filas) {
         Map<Integer, Integer> conteo = new HashMap<>();
@@ -186,7 +162,7 @@ public class ExcelInventarioService {
         return conteo;
     }
 
-    // -------------------------------------------------------------- formato
+    // formato
 
     /** Fila 0: título con el total. Fila 1: nombres de columna. */
     private void encabezado(org.apache.poi.ss.usermodel.Sheet hoja, Estilos estilos,
@@ -265,9 +241,8 @@ public class ExcelInventarioService {
     }
 
     /**
-     * Los estilos se crean una vez por libro. Crear uno por celda es el error
-     * clásico con POI: Excel tiene un tope de 64.000 estilos y el archivo se
-     * corrompe mucho antes de llegar ahí.
+     * Una vez por libro, no uno por celda: Excel tope en 64.000 estilos y el
+     * archivo se corrompe mucho antes de llegar ahí.
      */
     private static final class Estilos {
         final CellStyle titulo;

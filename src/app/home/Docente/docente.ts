@@ -13,11 +13,9 @@ import { ReservaService } from '../../modulos/reserva/services/reserva.service';
 export class Docente implements OnInit {
   private reservaService = inject(ReservaService);
 
-  // Datos del usuario
   nombreUsuario = signal<string>('');
   rolUsuario = signal<string>('Docente');
 
-  // Métricas del docente
   reservasActivas = signal<number | null>(null);
   solicitudesPendientes = signal<number | null>(null);
   prestamosActuales = signal<number | null>(null);
@@ -92,6 +90,5 @@ export class Docente implements OnInit {
   }
 
   seleccionarDia(dia: number): void {
-    console.log(`Día seleccionado: ${dia}/${this.fechaActual().getMonth() + 1}/${this.fechaActual().getFullYear()}`);
   }
 }

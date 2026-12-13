@@ -8,9 +8,14 @@
 
 ## 🔐 Autenticación
 
-Todos los endpoints excepto login, register, activar/ y recuperar-contrasena/ requieren:
+Todos los endpoints excepto login y recuperar-contrasena/ requieren:
 
 Authorization: Bearer {token}
+
+Al cerrar sesión con **POST /logout** el token queda anulado aunque no haya caducado:
+su identificador se guarda en la tabla `token_revocado` y cada petición posterior lo
+comprueba. Como está en la base y no en memoria, reiniciar el servidor ya no devuelve
+la validez a las sesiones cerradas.
 
 
 ### Obtener Token
@@ -55,10 +60,10 @@ curl -X POST http://localhost:8000/api/login \
   }'
 ```
 
-#### POST /register
-Requiere token de un usuario con rol Gerente.
+#### POST /gestion/usuario
+Crea un usuario. Requiere token de un usuario con rol Gerente.
 ```bash
-curl -X POST http://localhost:8000/api/register \
+curl -X POST http://localhost:8000/api/gestion/usuario \
   -H "Content-Type: application/json" \
   -d '{
     "cod_rol": 3,
@@ -69,6 +74,9 @@ curl -X POST http://localhost:8000/api/register \
     "password": "password123"
   }'
 ```
+
+> **En desarrollo.** Los dos endpoints de activación que siguen no existen todavía.
+> La pantalla `/activar-usuario` muestra el aviso de en construcción.
 
 #### POST /activar/validar
 Busca el usuario por documento para iniciar la activación
@@ -243,6 +251,10 @@ curl http://localhost:8000/api/gestion/usuario/rol/list \
 
 ###  PRÉSTAMOS ACTIVOS (Gerente/Técnico)
 
+> **Módulo en desarrollo.** Nada de lo que sigue existe todavía en el backend de
+> Spring: queda documentado como el contrato que tendrá que cumplir cuando se
+> construya, en la fase de reservas y préstamos.
+
 #### GET /gestion/usuario/prestamos-activos
 Listar préstamos activos
 ```bash
@@ -338,11 +350,17 @@ curl "http://localhost:8000/api/gestion/usuario/prestamos-activos/exportar" \
 
 ### 🛠️ MANTENIMIENTO (Gerente/Técnico)
 
+Lo único que existe hoy es enviar un equipo a mantenimiento, y vive en el módulo de
+inventario:
+
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
-| GET | **/mantenimiento** | Lista paginada. Filtros: **busqueda**, **tipo**, **estado**, **fecha** |
-| GET | **/mantenimiento/opciones** | Tipos y estados de mantenimiento |
-| PUT | **/mantenimiento/{id}/completar** | Body: **observaciones**, **cod_estado_mantenimiento** (**2** pausa, **3** finalizado, **4** baja) |
+| POST | **/inventario/{id}/mantenimiento** | Body: **cod_tipo_mantenimiento**, **descripcion**. Deja el equipo en estado Mantenimiento |
+| GET | **/inventario/{id}/historial** | Historial de mantenimientos de ese equipo |
+
+> **Módulo en desarrollo.** El seguimiento completo (listar, filtrar y cerrar con
+> observación) todavía no tiene backend, así que `/modulos/mantenimiento` muestra el
+> aviso de en construcción en vez de llamar a endpoints que no existen.
 
 ---
 

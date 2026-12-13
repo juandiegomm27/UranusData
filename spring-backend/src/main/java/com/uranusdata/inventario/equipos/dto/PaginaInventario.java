@@ -5,15 +5,8 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 
 /**
- * La página de resultados tal como la lee el frontend:
- *
- *     response.data · response.total · response.last_page
- *
- * Es plana a propósito. El módulo de usuarios usa PaginatedResponse, que
- * anida esos datos bajo «pagination», pero la pantalla de inventario los
- * busca en la raíz porque así se los devolvía Laravel. Cambiar la forma aquí
- * obligaría a tocar el componente de Angular, y el acuerdo es que el frontend
- * no se entere del cambio de backend.
+ * Plana a propósito: inventario busca total y last_page en la raíz, no bajo
+ * «pagination» como el resto. Cambiarlo obligaría a tocar Angular.
  */
 public record PaginaInventario(
         List<EquipoResponse> data,

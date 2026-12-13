@@ -5,13 +5,8 @@ import java.util.Locale;
 import java.util.function.Predicate;
 
 /**
- * Los criterios de la barra de filtros del boceto 04, con la lógica de cada
- * uno al lado del criterio.
- *
- * El filtrado es en memoria: el servicio trae los equipos y los pasa por este
- * predicado. Es lo correcto mientras el inventario sea de cientos de filas,
- * que es el caso de un colegio. Si algún día son decenas de miles, esto hay
- * que mover a la base con Specifications; el resto del módulo no cambiaría.
+ * Filtra en memoria, que basta con cientos de filas. Con decenas de miles
+ * habría que pasarlo a la base con Specifications.
  */
 public record FiltroEquipos(
         String busqueda,
@@ -65,9 +60,9 @@ public record FiltroEquipos(
             return e -> true;
         }
         return e -> contiene(e.getNombreElemento())
-                 || contiene(e.getCodElemento())
-                 || contiene(e.getSerial())
-                 || contiene(e.getModelo());
+                || contiene(e.getCodElemento())
+                || contiene(e.getSerial())
+                || contiene(e.getModelo());
     }
 
     private boolean contiene(String valor) {

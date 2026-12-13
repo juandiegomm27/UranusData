@@ -27,7 +27,6 @@ export class Sidebar {
   private authService = inject(AuthService);
   public sidebarService = inject(SidebarService);
 
-  // Datos del usuario que muestra el boceto en el menu lateral
   readonly rol = this.authService.getRol();
   readonly nombre = this.construirNombre();
   readonly iniciales = this.construirIniciales();

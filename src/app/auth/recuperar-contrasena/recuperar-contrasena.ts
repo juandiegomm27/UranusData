@@ -61,7 +61,6 @@ export class RecuperarContrasenaComponent implements OnInit {
     
     this.authService.solicitarRecuperacion(documento, correo).subscribe({
       next: (respuesta: any) => {
-        console.log('Recuperación solicitada:', respuesta);
         this.estado.set('solicitud'); 
         this.correoEnviado.set(true);
         this.cargando.set(false);
@@ -78,7 +77,6 @@ export class RecuperarContrasenaComponent implements OnInit {
     this.cargando.set(true);
     this.authService.verificarToken(this.token).subscribe({
       next: (respuesta: any) => {
-        console.log('Token válido:', respuesta);
         this.estado.set('formulario'); 
         this.cargando.set(false);
       },
@@ -110,7 +108,6 @@ export class RecuperarContrasenaComponent implements OnInit {
     this.cargando.set(true);
     this.authService.confirmarRecuperacion(this.token, password, verificarPassword).subscribe({
       next: (respuesta: any) => {
-        console.log('Contraseña actualizada:', respuesta);
         this.router.navigate(['/login']);
       },
       error: (err: any) => {

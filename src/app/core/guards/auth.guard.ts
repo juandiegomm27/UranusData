@@ -30,7 +30,6 @@ function validarTokenEnBackground(authService: AuthService, router: Router): voi
     // Intentar obtener perfil para validar token
     authService.obtenerPerfil(documento).subscribe({
       next: () => {
-        console.log('✓ Token validado exitosamente');
       },
       error: () => {
         console.warn('✗ Token inválido o expirado');

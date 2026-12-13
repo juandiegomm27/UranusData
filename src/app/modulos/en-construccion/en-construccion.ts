@@ -14,7 +14,6 @@ export class EnConstruccion {
   private route = inject(ActivatedRoute);
   private authService = inject(AuthService);
 
-  // Toma el nombre del módulo desde los datos de la ruta (ej. "Inventario")
   public nombreModulo = this.route.snapshot.data['nombreModulo'] || 'Este módulo';
 
   irAlInicio(): void {

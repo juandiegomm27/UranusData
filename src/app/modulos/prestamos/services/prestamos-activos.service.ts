@@ -119,10 +119,8 @@ export class PrestamosActivosService {
   }
 
   /**
-   * Pasar una reserva "Solicitada" a préstamo entregado de verdad:
-   * marca los equipos como en préstamo, descuenta stock y crea/actualiza
-   * el registro de Prestamo. A diferencia de actualizarEstadoPrestamo,
-   * esto sí aplica los efectos reales de la entrega.
+   * A diferencia de actualizarEstadoPrestamo, esta sí aplica los efectos de
+   * la entrega: marca los equipos, descuenta stock y crea el préstamo.
    */
   entregarPrestamo(idReserva: number): Observable<any> {
     return this.http.post<any>(`${this.reservaUrl}/${idReserva}/entregar`, {});

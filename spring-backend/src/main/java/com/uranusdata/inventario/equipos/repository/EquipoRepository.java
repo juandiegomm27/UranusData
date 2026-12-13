@@ -9,20 +9,17 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface EquipoRepository extends JpaRepository<Equipo, Integer> {
 
     /**
-     * Trae todos los equipos con sus catálogos y su padre ya cargados.
-     *
-     * El @EntityGraph es lo que evita el problema de las N+1 consultas,
-     * el dice: trae todo eso en una sola consulta y no trayendo una consulta por equipo y otra
-     * por cada relacion de cada equipo
+     * El @EntityGraph trae catálogos y padre en la misma consulta: sin él
+     * saldría una consulta por equipo y otra por cada relación suya.
      */
-    @EntityGraph(attributePaths = {"tipo", "marca", "estado", "ubicacion", "padre"})
+    @EntityGraph(attributePaths = { "tipo", "marca", "estado", "ubicacion", "padre" })
     List<Equipo> findAllByOrderByCodElementoAsc();
 
-    @EntityGraph(attributePaths = {"tipo", "marca", "estado", "ubicacion", "padre"})
+    @EntityGraph(attributePaths = { "tipo", "marca", "estado", "ubicacion", "padre" })
     Optional<Equipo> findByCodElementoIgnoreCase(String codElemento);
 
     /** Los componentes de un equipo. */
-    @EntityGraph(attributePaths = {"tipo", "marca", "estado", "ubicacion"})
+    @EntityGraph(attributePaths = { "tipo", "marca", "estado", "ubicacion" })
     List<Equipo> findByPadreIdElementoOrderByCodElementoAsc(Integer idPadre);
 
     boolean existsByCodElementoIgnoreCase(String codElemento);

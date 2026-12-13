@@ -12,25 +12,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Descarga del inventario en Excel.
- *
- * Una sola ruta para las dos pestañas de la pantalla, porque es un solo
- * botón: «tab» dice cuál se está viendo y el resto de parámetros son
- * exactamente los mismos que ya manda el listado. Así el archivo sale con
- * los filtros puestos, sin que Angular tenga que armar nada aparte.
- *
- * La ruta tiene tres segmentos (/inventario/exportar/excel) y no choca con
- * el /inventario/{id} del detalle, que tiene dos.
- *
- * No lleva @PreAuthorize: exportar es leer, y leer el inventario ya lo puede
- * hacer cualquiera que haya iniciado sesión, incluido el Docente. Quien no
- * tenga token no pasa del filtro de seguridad.
+ * Una sola ruta para las dos pestañas, porque es un solo botón. Sin
+ * @PreAuthorize: exportar es leer, y leer ya lo puede hacer cualquiera.
  */
 @RestController
 public class ExportacionInventarioController {
 
-    private static final String XLSX =
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    private static final String XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
     private final ExcelInventarioService excel;
 
@@ -57,10 +45,13 @@ public class ExportacionInventarioController {
             contenido = excel.accesorios(search, tipo, marca, ubicacion);
             nombre = "inventario-repuestos-" + LocalDate.now() + ".xlsx";
         } else {
-            FiltroEquipos filtro = new FiltroEquipos(search, tipo, marca, ubicacion, estado,
-                    "1".equals(principales)
-                            ? FiltroEquipos.Relacion.PRINCIPALES
-                            : FiltroEquipos.Relacion.TODOS);
+            FiltroEquipos filtro = new FiltroEquipos(
+                search, 
+                tipo, 
+                marca, 
+                ubicacion, 
+                estado,
+                "1".equals(principales) ? FiltroEquipos.Relacion.PRINCIPALES : FiltroEquipos.Relacion.TODOS);
             contenido = excel.equipos(filtro);
             nombre = "inventario-equipos-" + LocalDate.now() + ".xlsx";
         }

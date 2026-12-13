@@ -1,5 +1,6 @@
-package com.uranusdata.dashboard;
+package com.uranusdata.dashboard.controller;
 
+import com.uranusdata.dashboard.service.DashboardService;
 import com.uranusdata.shared.web.ApiResponse;
 import java.util.Map;
 import org.springframework.security.access.prepost.PreAuthorize;

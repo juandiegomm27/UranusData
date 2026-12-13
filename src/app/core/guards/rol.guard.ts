@@ -3,9 +3,8 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../service/auth.service';
 
 /**
- * Guard de coincidencia de rol en la URL
- * Uso exclusivo para rutas con parámetro :rol, ej. 'home/:rol'
- * Verifica que el rol en la URL coincida con el rol real del usuario autenticado
+ * Para rutas con :rol. Comprueba que el de la URL sea el real, porque si no
+ * cualquiera vería otro panel escribiéndolo a mano.
  */
 export const rolUrlGuard: CanActivateFn = (route, state) => {
   const authService = inject(AuthService);

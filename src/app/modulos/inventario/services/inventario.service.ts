@@ -29,11 +29,8 @@ export class InventarioService {
   }
 
   /**
-   * Descarga el inventario en Excel con los filtros que estén puestos.
-   *
-   * Va con responseType 'blob' porque lo que vuelve es un archivo binario, no
-   * JSON, y con observe 'response' para poder leer el nombre del archivo que
-   * manda el backend en la cabecera Content-Disposition.
+   * responseType 'blob' porque vuelve un binario, no JSON, y observe
+   * 'response' para leer el nombre del archivo en Content-Disposition.
    */
   exportarExcel(tab: 'activos' | 'accesorios', search: string = '', tipo: string = '', marca: string = '', ubicacion: string = '', estado: string = ''): Observable<HttpResponse<Blob>> {
     let params = new HttpParams().set('tab', tab);

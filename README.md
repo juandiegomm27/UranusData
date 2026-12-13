@@ -23,11 +23,23 @@ com.uranusdata
 ├── shared              Respuestas de la API, errores, CORS, correo, límites de peticiones
 ├── auth                Login, logout y recuperación de contraseña
 ├── usuarios            Perfil propio y gestión de usuarios
+├── dashboard           Los números del panel de inicio
+├── reservas            Solicitud, revisión y catálogo de lo reservable
 └── inventario
     ├── equipos         Activos con serial, catálogos e historial de bajas
     ├── accesorios      Repuestos por cantidad y sus existencias por ubicación
     └── exportacion     Descarga del inventario en Excel (Apache POI)
 ```
+
+Cada módulo se divide siempre igual, y esas son sus fronteras:
+
+| Capa | Qué hace | Qué no hace |
+| --- | --- | --- |
+| `controller` | Recibe la petición y devuelve la respuesta | Nunca toca la base de datos |
+| `service` | Las reglas de negocio y las transacciones | No sabe de HTTP |
+| `repository` | Todo el SQL y el acceso por JPA | No decide nada |
+| `domain` | Las entidades | — |
+| `dto` | Lo que entra y sale en JSON | — |
 
 
 ### Migración en curso
@@ -120,6 +132,7 @@ npm start
 | [Spring Boot sin Docker](./spring-backend/depuracion_local.md) | compilar, ejecutar y depurar en tu máquina |
 | [README del backend Spring Boot](./spring-backend/README_BACKEND_SPRING-BOOT.md) | arquitectura, módulos, base de datos y usuarios de prueba |
 | [Documentación de la API REST](./DOCUMENTATION.md) | endpoints, formatos de respuesta y códigos de estado |
+| [Errores y soluciones](./ERRORES.md) | fallos que ya nos pasaron, su causa real y cómo se arreglaron |
 
 ---
 

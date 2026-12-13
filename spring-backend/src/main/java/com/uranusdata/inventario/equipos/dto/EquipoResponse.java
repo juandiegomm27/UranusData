@@ -6,16 +6,8 @@ import com.uranusdata.inventario.equipos.domain.Equipo;
 import java.util.List;
 
 /**
- * Lo que sale en el JSON de un equipo.
- *
- * La forma no es libre: la plantilla de Angular ya lee estos nombres exactos
- * (lista-inventario.html), así que el contrato manda sobre el gusto personal.
- * De ahí tres decisiones que de otro modo serían raras:
- *
- *   - los catálogos salen como código suelto (cod_tipo_elemento), porque el
- *     frontend resuelve el nombre contra las listas de /inventario/opciones;
- *   - la marca sí sale como objeto, porque la plantilla pinta elemento.marca.marca;
- *   - el número de componentes se llama hijos_count, no totalComponentes.
+ * Los nombres de campo los fija la plantilla de Angular, no el gusto: por eso
+ * los catálogos van como código suelto y la marca como objeto.
  */
 @JsonInclude(JsonInclude.Include.ALWAYS)
 public record EquipoResponse(
@@ -47,7 +39,7 @@ public record EquipoResponse(
     }
 
     public record PadreResumen(@JsonProperty("id_elemento") Integer idElemento,
-                               @JsonProperty("cod_elemento") String codElemento) {
+            @JsonProperty("cod_elemento") String codElemento) {
     }
 
     /** Fila del listado: sin componentes dentro, solo cuántos son. */
@@ -70,15 +62,14 @@ public record EquipoResponse(
                 e.getSerial(),
                 e.getModelo(),
                 e.getDescripcion(),
-                e.getMarca() == null ? null
-                        : new MarcaResumen(e.getMarca().getCodMarca(), e.getMarca().getMarca()),
+                e.getMarca() == null ? null : new MarcaResumen(e.getMarca().getCodMarca(), e.getMarca().getMarca()),
                 e.getTipo().getCodTipoElemento(),
                 e.getMarca() == null ? null : e.getMarca().getCodMarca(),
                 e.getEstado().getCodEstadoElemento(),
                 e.getUbicacion().getCodUbiElemento(),
-                padre == null ? null
-                        : new PadreResumen(padre.getIdElemento(), padre.getCodElemento()),
+                padre == null ? null : new PadreResumen(padre.getIdElemento(), padre.getCodElemento()),
                 hijos,
-                componentes);
+                componentes
+            );
     }
 }

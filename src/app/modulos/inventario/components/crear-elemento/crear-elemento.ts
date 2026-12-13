@@ -3,13 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InventarioService } from '../../services/inventario.service';
 import { extraerMensajeError } from '../../../shared/utils/api-error.helper';
-import { SelectorPadreComponent } from '../selector-padre/selector-padre';
 import { SelectorMarcaComponent } from '../selector-marca/selector-marca';
 
 @Component({
   selector: 'app-crear-elemento',
   standalone: true,
-  imports: [CommonModule, FormsModule, SelectorPadreComponent, SelectorMarcaComponent],
+  imports: [CommonModule, FormsModule, SelectorMarcaComponent],
   templateUrl: './crear-elemento.html',
   styleUrls: ['./crear-elemento.css']
 })

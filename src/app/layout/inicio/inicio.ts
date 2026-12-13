@@ -19,11 +19,8 @@ export class Inicio {
     this.menuAbierto.set(false);
   }
 
-  /**
-   * Las anclas se resuelven aquí y no con el router. La página vive en '/', así que
-   * un href="#seccion" cuenta como navegar a la misma ruta y el router la recargaría.
-   * El <a href> se conserva para que el teclado y el clic derecho sigan funcionando.
-   */
+  // Las anclas no pasan por el router: la página vive en '/', así que un
+  // href="#seccion" contaría como navegar a la misma ruta y la recargaría.
   irASeccion(evento: Event, id: string): void {
     evento.preventDefault();
     this.cerrarMenu();

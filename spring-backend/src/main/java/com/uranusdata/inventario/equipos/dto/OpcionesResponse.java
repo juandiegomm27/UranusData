@@ -4,12 +4,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 /**
- * Los cuatro catálogos que llenan los desplegables de la pantalla de
- * inventario, en una sola respuesta.
- *
- * Van juntos a propósito: la pantalla los necesita los cuatro antes de pintar
- * la tabla, porque resuelve los nombres de tipo, estado y ubicación contra
- * estas listas. Cuatro llamadas sueltas serían cuatro viajes para lo mismo.
+ * Los cuatro catálogos juntos a propósito: la pantalla los necesita todos
+ * antes de pintar la tabla, y cuatro llamadas serían cuatro viajes.
  */
 public record OpcionesResponse(
         List<Tipo> tipos,

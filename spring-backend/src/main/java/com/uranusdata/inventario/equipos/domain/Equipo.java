@@ -11,12 +11,8 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 /**
- * Un equipo del inventario: elemento con serial, identificable uno a uno.
- * Se mapea sobre la tabla «inventario».
- *
- * Un equipo puede ser componente de otro a través de id_elemento_padre. La
- * jerarquía es de un solo nivel: un componente no tiene componentes propios,
- * y eso lo hace cumplir el servicio, porque la base por sí sola no lo impide.
+ * Equipo con serial, sobre la tabla «inventario». La jerarquía es de un solo
+ * nivel y lo hace cumplir el servicio: la base por sí sola no lo impide.
  */
 @Entity
 @Table(name = "inventario")
@@ -32,7 +28,7 @@ public class Equipo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_elemento")
     private Integer idElemento;
-    /**como se llaman las columnas en la tabla*/
+    /** como se llaman las columnas en la tabla */
     @Column(name = "cod_elemento", unique = true)
     private String codElemento;
 
@@ -47,9 +43,12 @@ public class Equipo {
 
     @Column(name = "descripcion")
     private String descripcion;
-    /**Un equipo pertenece a una categoría, esa categoría se carga 
-     * automáticamente cuando consultamos el equipo y es obligatorio 
-     * que el equipo tenga una categoría asignada.*/
+
+    /**
+     * Un equipo pertenece a una categoría, esa categoría se carga
+     * automáticamente cuando consultamos el equipo y es obligatorio
+     * que el equipo tenga una categoría asignada.
+     */
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "cod_tipo_elemento")
     private TipoElemento tipo;
@@ -67,21 +66,31 @@ public class Equipo {
     private UbiElemento ubicacion;
 
     /**
-     * El equipo del que este es componente. NULL significa que es principal.
-     * Se carga perezoso: en el listado solo hace falta saber si existe, y para
-     * eso basta con el id de la columna.
+     * NULL significa que es principal. Perezoso porque en el listado solo
+     * hace falta saber si existe, y basta con el id de la columna.
      */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_elemento_padre")
     private Equipo padre;
-    /**protected Equipo() es un constructor vacío que JPA exige 
-     * para crear objetos al leer la base de datos */
+
+    /**
+     * protected Equipo() es un constructor vacío que JPA exige
+     * para crear objetos al leer la base de datos
+     */
     protected Equipo() {
     }
 
-    public Equipo(String codElemento, String nombreElemento, String serial, String modelo,
-                  String descripcion, TipoElemento tipo, Marca marca,
-                  EstadoElemento estado, UbiElemento ubicacion) {
+    public Equipo(
+        String codElemento, 
+        String nombreElemento, 
+        String serial, 
+        String modelo,
+        String descripcion, 
+        TipoElemento tipo, 
+        Marca marca,
+        EstadoElemento estado, 
+        UbiElemento ubicacion) {
+
         this.codElemento = codElemento;
         this.nombreElemento = nombreElemento;
         this.serial = serial;
@@ -92,8 +101,11 @@ public class Equipo {
         this.estado = estado;
         this.ubicacion = ubicacion;
     }
-    /** Los datos no se cambian de cualquier manera: se cambian con métodos de nombre claro
-     * A eso se le llama encapsulamiento. 
+
+    /**
+     * Los datos no se cambian de cualquier manera: se cambian con métodos de nombre
+     * claro
+     * A eso se le llama encapsulamiento.
      */
     public Integer getIdElemento() {
         return idElemento;
@@ -138,7 +150,8 @@ public class Equipo {
     public Equipo getPadre() {
         return padre;
     }
-    /**responde a si tiene padre */
+
+    /** responde a si tiene padre */
     public boolean esComponente() {
         return padre != null;
     }
@@ -165,8 +178,13 @@ public class Equipo {
         this.ubicacion = ubicacion;
     }
 
-    public void cambiarDatos(String codElemento, String nombreElemento, String serial,
-                             String modelo, String descripcion) {
+    public void cambiarDatos(
+        String codElemento, 
+        String nombreElemento, 
+        String serial,
+        String modelo, 
+        String descripcion) {
+
         this.codElemento = codElemento;
         this.nombreElemento = nombreElemento;
         this.serial = serial;
@@ -174,9 +192,13 @@ public class Equipo {
         this.descripcion = descripcion;
     }
 
-    public void cambiarClasificacion(TipoElemento tipo, Marca marca,
-                                     EstadoElemento estado, UbiElemento ubicacion,
-                                     Equipo padre) {
+    public void cambiarClasificacion(
+        TipoElemento tipo, 
+        Marca marca,
+        EstadoElemento estado, 
+        UbiElemento ubicacion,
+        Equipo padre) {
+        
         this.tipo = tipo;
         this.marca = marca;
         this.estado = estado;

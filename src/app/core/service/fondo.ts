@@ -9,7 +9,6 @@ export class FondoService {
   constructor() {
     this.inicializarModoOscuro();
     
-    // Sincronizar cambios del signal con DOM y localStorage
     effect(() => {
       const oscuro = this.isOscuro();
       this.aplicarModoAlDOM(oscuro);
@@ -26,11 +25,9 @@ export class FondoService {
     const modoGuardado = localStorage.getItem('uranusdata-dark-mode');
     
     if (modoGuardado !== null) {
-      // Usar la preferencia guardada
       const activar = modoGuardado === 'true';
       this.isOscuro.set(activar);
     } else {
-      // Si no hay preferencia, detectar la del sistema
       const prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
       this.isOscuro.set(prefiereOscuro);
     }

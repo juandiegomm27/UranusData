@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 import { AuthService } from '../../core/service/auth.service';
+import { extraerMensajeError } from '../../modulos/shared/utils/api-error.helper';
 
 @Component({
   selector: 'app-login',
@@ -14,7 +15,6 @@ import { AuthService } from '../../core/service/auth.service';
 export class LoginComponent implements OnInit {
   loginForm!: FormGroup;
   
-  // Convertimos las variables a Signals para reactividad instantánea
   cargando = signal<boolean>(false);
   error = signal<string>('');
   mostrarPassword = signal<boolean>(false);
@@ -53,7 +53,7 @@ export class LoginComponent implements OnInit {
 
     // Validar el formulario ANTES de extraer los datos
     if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched(); // Marca los campos vacíos en rojo
+      this.loginForm.markAllAsTouched();
       this.error.set('Completa todos los campos correctamente');
       return;
     }
@@ -103,6 +103,32 @@ export class LoginComponent implements OnInit {
       },
       error: (err: any) => {
         console.error('Error al iniciar sesión:', err);
+        this.cargando.set(false);
+
+        // Solo el 401 cuenta como intento fallido: antes, con el backend
+        // apagado, el quinto intento bloqueaba al usuario 15 minutos.
+        if (err?.status === 0) {
+          this.error.set('No se pudo conectar con el servidor. Inténtalo de nuevo más tarde.');
+          return;
+        }
+
+        if (err?.status === 429) {
+          // El backend ya lleva la cuenta por documento y por IP, y dice cuánto falta.
+          this.error.set(extraerMensajeError(err, 'Demasiados intentos. Espera unos minutos.'));
+          return;
+        }
+
+        if (err?.status === 403) {
+          // Usuario inactivo, bloqueado o en un estado que no permite entrar.
+          this.error.set(extraerMensajeError(err, 'Tu usuario no puede iniciar sesión. Contacta al gerente del inventario.'));
+          return;
+        }
+
+        if (err?.status !== 401) {
+          this.error.set(extraerMensajeError(err, 'No se pudo iniciar sesión. Inténtalo de nuevo.'));
+          return;
+        }
+
         this.error.set('Credenciales inválidas');
         this.intentosFallidos++;
 
@@ -110,8 +136,6 @@ export class LoginComponent implements OnInit {
           this.bloqueadoHasta = Date.now() + this.TIEMPO_BLOQUEO;
           this.error.set('Demasiados intentos. Tu cuenta está bloqueada por 15 minutos');
         }
-
-        this.cargando.set(false);
       }
     });
   }

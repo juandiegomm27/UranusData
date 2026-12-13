@@ -117,7 +117,6 @@ export class AuthService {
     this.usuarioRol.set('Sin rol');
   }
 
-  // Obtener signals directamente (para componentes)
   getNombreSignal() {
     this.actualizarDatosUsuario();
     return this.usuarioNombre;
