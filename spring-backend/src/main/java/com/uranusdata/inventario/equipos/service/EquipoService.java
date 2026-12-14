@@ -169,6 +169,56 @@ public class EquipoService {
                         );
                 }
 
+                ejecutarBaja(equipo, motivo, documento);
+        }
+
+        /**
+         * Baja que nace del cierre de un mantenimiento. El equipo está en estado
+         * Mantenimiento por definición, así que el guard de {@link #darDeBaja} que lo
+         * prohíbe no aplica aquí, y la reserva pendiente ya se descartó al enviarlo a
+         * mantenimiento. Comparte cuerpo con la baja normal para que la instantánea
+         * restaurable y el movimiento sean exactamente los mismos.
+         */
+        @Transactional
+        public void darDeBajaDesdeMantenimiento(Integer id, String motivo, String documento) {
+                Equipo equipo = equipos.findById(id)
+                        .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Activo no encontrado."));
+
+                if (equipo.getEstado().getCodEstadoElemento() == Equipo.BAJA) {
+                        throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, "Este activo ya se encuentra dado de baja.");
+                }
+
+                ejecutarBaja(equipo, motivo, documento);
+        }
+
+        /**
+         * Devuelve a Activo el equipo cuyo mantenimiento se cerró como reparado. Si ya
+         * no está en Mantenimiento no se le toca el estado —otro ticket pudo cerrarlo
+         * antes—, pero el movimiento se registra igual para dejar rastro del cierre.
+         */
+        @Transactional
+        public void devolverDeMantenimiento(Integer id, String documento, String detalle) {
+                Equipo equipo = equipos.findById(id)
+                        .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Activo no encontrado."));
+
+                if (equipo.getEstado().getCodEstadoElemento() == Equipo.BAJA) {
+                        throw new ApiException(HttpStatus.UNPROCESSABLE_ENTITY,
+                                "El equipo está dado de baja: no se puede cerrar su mantenimiento como reparado.");
+                }
+
+                if (equipo.getEstado().getCodEstadoElemento() == Equipo.MANTENIMIENTO) {
+                        EstadoElemento activo = estados.findById(Equipo.ACTIVO)
+                                .orElseThrow(() -> new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "No existe el estado Activo"));
+                        equipo.cambiarEstado(activo);
+                        equipos.save(equipo);
+                }
+
+                registrarMovimiento(id, "mantenimiento", "Equipo reparado y devuelto al servicio", documento, detalle);
+        }
+
+        /** Cuerpo común de la baja: instantánea restaurable, estado, componentes y movimiento. */
+        private void ejecutarBaja(Equipo equipo, String motivo, String documento) {
+                Integer id = equipo.getIdElemento();
                 String motivoFinal = motivo == null || motivo.isBlank() ? "Baja de activo fijo" : motivo.trim();
                 jdbc.update("""
                         INSERT INTO historial_bajas_general
